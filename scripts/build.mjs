@@ -107,9 +107,23 @@ function homeContent(locale) {
   <section class="boundaries" aria-labelledby="boundaries-title-${locale}"><div><p class="eyebrow"><span></span> ${en ? "Deliberately personal" : "Bewusst persönlich"}</p><h2 id="boundaries-title-${locale}">${en ? "DIY, not a product." : "DIY, nicht Produkt."}</h2></div><ul><li><strong>${en ? "Free & non-commercial" : "Kostenlos & nichtkommerziell"}</strong><span>${en ? "No devices, kits or pre-flashed boards." : "Keine Geräte, Bausätze oder vorgeflashten Boards."}</span></li><li><strong>${en ? "Your account, your client ID" : "Dein Konto, deine Client-ID"}</strong><span>${en ? "No shared music-service credentials." : "Keine gemeinsam genutzten Musikdienst-Zugangsdaten."}</span></li><li><strong>${en ? "Privacy-minded by design" : "Datensparsam geplant"}</strong><span>${en ? "No tracking; authorization is planned to run in the browser." : "Kein Tracking; Autorisierung später direkt im Browser."}</span></li></ul></section>`;
 }
 
-function detailContent(content, locale) {
+const nextPages = {
+  project: { href: "/funktionsweise/", de: "So funktioniert Melody", en: "How Melody works" },
+  how: { href: "/entwicklung/", de: "Aktuellen Entwicklungsstand ansehen", en: "View current development status" },
+  status: { href: "/hardware/", de: "Geplante Hardware ansehen", en: "View the planned hardware" },
+  hardware: { href: "/bauanleitung/", de: "Zur geplanten Bauanleitung", en: "Continue to the planned build guide" },
+  build: { href: "/einrichtung/", de: "Geplante Einrichtung ansehen", en: "View the planned setup" },
+  setup: { href: "/updates/", de: "Updates und Release Notes", en: "Updates and release notes" },
+  updates: { href: "/hilfe/", de: "Hilfe und Fehlerbehebung", en: "Help and troubleshooting" },
+  help: { href: "/datenschutz/", de: "Datenschutz ansehen", en: "View privacy information" },
+  privacy: { href: "/hinweise/", de: "Projekt- und Diensthinweise", en: "Project and service notices" },
+  notices: { href: "/projektidee/", de: "Zurück zur Projektidee", en: "Return to the project idea" }
+};
+
+function detailContent(content, locale, key) {
   const en = locale === "en";
-  return `<section class="page-hero"><p class="eyebrow"><span></span> ${escapeHtml(content.eyebrow)}</p><h1>${escapeHtml(content.title)}</h1><p class="lead">${escapeHtml(content.intro)}</p><div class="development-note"><strong>${en ? "Development status" : "Entwicklungsstand"}</strong><span>${en ? "This page will be completed alongside verified hardware progress." : "Inhalte dieser Seite werden mit dem verifizierten Hardwarestand ergänzt."}</span></div></section><section class="content-grid sections-${content.sections.length}">${content.sections.map(([heading, text, link], index) => `<article><span>${String(index + 1).padStart(2, "0")}</span><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(text)}</p>${link ? `<a class="source-link" href="${escapeHtml(link.url)}" rel="noopener noreferrer">${escapeHtml(link.label)} <span aria-hidden="true">↗</span></a>` : ""}</article>`).join("")}</section><section class="next-link"><p>${en ? "Continue" : "Weiterlesen"}</p><a href="/entwicklung/${en ? "?lang=en" : ""}">${en ? "View current development status" : "Aktuellen Entwicklungsstand ansehen"} <span aria-hidden="true">→</span></a></section>`;
+  const next = nextPages[key];
+  return `<section class="page-hero"><p class="eyebrow"><span></span> ${escapeHtml(content.eyebrow)}</p><h1>${escapeHtml(content.title)}</h1><p class="lead">${escapeHtml(content.intro)}</p><div class="development-note"><strong>${en ? "Development status" : "Entwicklungsstand"}</strong><span>${en ? "This page will be completed alongside verified hardware progress." : "Inhalte dieser Seite werden mit dem verifizierten Hardwarestand ergänzt."}</span></div></section><section class="content-grid sections-${content.sections.length}">${content.sections.map(([heading, text, extra], index) => `<article><span>${String(index + 1).padStart(2, "0")}</span>${extra?.status ? `<strong class="status-badge status-${escapeHtml(extra.tone)}">${escapeHtml(extra.status)}</strong>` : ""}<h2>${escapeHtml(heading)}</h2><p>${escapeHtml(text)}</p>${extra?.url ? `<a class="source-link" href="${escapeHtml(extra.url)}" rel="noopener noreferrer">${escapeHtml(extra.label)} <span aria-hidden="true">↗</span></a>` : ""}</article>`).join("")}</section><section class="next-link"><p>${en ? "Continue" : "Weiterlesen"}</p><a href="${languageHref(next.href, locale)}">${escapeHtml(next[locale])} <span aria-hidden="true">→</span></a></section>`;
 }
 
 const phpConfig = `<?php
@@ -135,7 +149,7 @@ for (const page of pages) {
     path: `/${page.slug}/`, active: page.key, depth: 1,
     de: { title: `${page.de.title} | Marco’s Melody`, description: page.de.intro },
     en: { title: `${page.en.title} | Marco’s Melody`, description: page.en.intro },
-    contentDe: detailContent(page.de, "de"), contentEn: detailContent(page.en, "en")
+    contentDe: detailContent(page.de, "de", page.key), contentEn: detailContent(page.en, "en", page.key)
   }));
 }
 

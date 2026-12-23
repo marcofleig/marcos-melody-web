@@ -41,6 +41,24 @@ test("language parameter changes content without changing page paths", () => {
   assert.match(english, /href="\/projektidee\/\?lang=en"/);
 });
 
+test("how-it-works page explains the control path without claiming audio playback", () => {
+  const german = renderPage("funktionsweise", "de");
+  const english = renderPage("funktionsweise", "en");
+  assert.match(german, /Melody überträgt keinen Audiostream/);
+  assert.match(german, /Lautsprecher erhält den Audiostream direkt/);
+  assert.match(english, /Melody does not carry the audio stream/);
+  assert.match(english, /speaker receives its audio stream directly/);
+});
+
+test("development page distinguishes completed, simulated and pending work", () => {
+  const german = renderPage("entwicklung", "de");
+  assert.match(german, /Nach fünf Tagen steht die technische Projektbasis/);
+  assert.match(german, /status-done/);
+  assert.match(german, /status-simulated/);
+  assert.match(german, /status-pending/);
+  assert.match(german, /Projektfahrplan/);
+});
+
 test("site has no externally hosted runtime assets or tracking hooks", () => {
   for (const slug of ["", ...pages.map((page) => page.slug)]) {
     for (const lang of ["de", "en"]) {
