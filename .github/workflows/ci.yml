@@ -57,7 +57,6 @@ jobs:
           mkdir -p "${deploy_dir}"
           mv dist "${deploy_dir}/site"
           git switch --orphan deploy
-          git rm -rf .
           cp -R "${deploy_dir}/site/." .
           touch .nojekyll
           git add .
