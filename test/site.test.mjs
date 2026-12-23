@@ -60,6 +60,17 @@ test("homepage labels the device artwork and project maturity in both languages"
   assert.match(renderPage("", "en"), /No public firmware or device release yet/);
 });
 
+test("hardware page identifies the exact planned capacitive board without claiming verification", () => {
+  const german = renderPage("hardware", "de");
+  const english = renderPage("hardware", "en");
+  assert.match(german, /Guition JC4827W543/);
+  assert.match(german, /physische Verifikation/);
+  assert.match(german, /Noch kein Kauflink/);
+  assert.match(english, /capacitive Guition JC4827W543/);
+  assert.match(english, /physical verification/);
+  assert.match(english, /official manufacturer datasheet/);
+});
+
 test("generated files do not contain secrets or private keys", async () => {
   const files = await readdir(distPath, { recursive: true });
   for (const file of files.filter((entry) => entry.endsWith(".php") || entry.endsWith(".js") || entry.endsWith(".html"))) {
