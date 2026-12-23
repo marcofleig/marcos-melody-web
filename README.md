@@ -56,20 +56,31 @@ Geplante spätere Funktionen wie Web-Flasher, „My Melody“, Geräteaktivierun
 
 ## CI
 
-`.github/workflows/ci.yml` prüft bei Pull Requests und Pushes auf `main` die Skripte, baut und testet die Website und stellt `dist/` als internes Workflow-Artefakt bereit. Die CI veröffentlicht nichts.
+`.github/workflows/ci.yml` prüft bei Pull Requests und Pushes auf `main` die Skripte, baut und testet die Website und stellt `dist/` als internes Workflow-Artefakt bereit. Nach einem erfolgreichen Push auf `main` veröffentlicht ein zweiter Job ausschliesslich die geprüften statischen Dateien auf dem Branch `deploy`.
 
-## Metanet-Deployment – noch nicht konfiguriert
+Der `deploy`-Branch ist für den lesenden Abruf durch Metanet/Plesk bestimmt. Entwicklung und Änderungen erfolgen ausschliesslich auf `main`; `deploy` wird nie manuell bearbeitet.
 
-Die aktuelle Metanet-Dokumentation beschreibt für Webhosting Plesk Git Management mit externen Git-Repositories, automatischem Abruf und Bereitstellung sowie SSH/SFTP. Vor einer Konfiguration müssen im tatsächlichen Hostingkonto geprüft werden:
+## Metanet-Deployment – Git-Seite vorbereitet, Plesk noch nicht verbunden
+
+Die aktuelle Metanet-Dokumentation beschreibt für Webhosting Plesk Git Management mit externen Git-Repositories, automatischem Abruf und Bereitstellung. Der vorgesehene Ablauf ist:
+
+1. Änderungen werden auf `main` gepusht.
+2. GitHub Actions baut und testet die Website.
+3. Nur bei Erfolg wird der statische Inhalt nach `deploy` geschrieben.
+4. Ein Plesk-Webhook zieht `deploy` und stellt diesen Branch im Dokumentenstamm von `melody.fleig.net` bereit.
+
+Es gibt absichtlich keinen direkten Schreibzugriff von der Entwicklungsumgebung auf den Webspace.
+
+Vor der Plesk-Konfiguration müssen im tatsächlichen Hostingkonto geprüft werden:
 
 1. das gebuchte Produkt und die für `melody.fleig.net` aktivierten Funktionen;
 2. Dokumentenstamm und gewünschtes Deployment-Verzeichnis;
-3. ob Plesk das Build-Ergebnis bereitstellt oder nur Repository-Dateien auscheckt;
-4. der konkrete, unterstützte Auslöser für automatische Bereitstellung;
-5. Zugriffsmethode für ein privates GitHub-Repository;
+3. Auswahl des Branches `deploy` und automatische Bereitstellung;
+4. die von Plesk erzeugte Webhook-URL für GitHub-Push-Ereignisse;
+5. Zugriffsmethode auf das öffentliche GitHub-Repository;
 6. SSL- und Domainkonfiguration.
 
-Bis diese Punkte geklärt sind, existiert absichtlich kein Deployment-Workflow und kein Webhook. Zugangsdaten, Schlüssel und Secrets gehören weder ins Repository noch in Build-Artefakte.
+Bis diese Punkte geklärt sind, existiert absichtlich noch kein Webhook. Laut Metanet-Anleitung ist dafür kein Secret Token nötig. Zugangsdaten, Schlüssel und Secrets gehören weder ins Repository noch in Build-Artefakte.
 
 Dokumentationsstand: 23. Dezember 2026
 

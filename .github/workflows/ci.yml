@@ -13,9 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -26,8 +26,42 @@ jobs:
       - name: Build and test site
         run: npm test
       - name: Upload static build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: marcos-melody-static-site
           path: dist/
           if-no-files-found: error
+
+  prepare-deploy-branch:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Build static site
+        run: |
+          npm ci
+          npm run build
+      - name: Publish verified files to deploy branch
+        shell: bash
+        run: |
+          deploy_dir="${RUNNER_TEMP}/marcos-melody-deploy"
+          mkdir -p "${deploy_dir}"
+          mv dist "${deploy_dir}/site"
+          git switch --orphan deploy
+          git rm -rf .
+          cp -R "${deploy_dir}/site/." .
+          touch .nojekyll
+          git add .
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Deploy ${GITHUB_SHA}"
+          git push --force origin deploy
