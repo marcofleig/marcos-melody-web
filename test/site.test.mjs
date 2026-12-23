@@ -73,9 +73,14 @@ test("site has no externally hosted runtime assets or tracking hooks", () => {
 
 test("homepage labels the device artwork and project maturity in both languages", () => {
   assert.match(renderPage("", "de"), /Konzeptdarstellung/);
-  assert.match(renderPage("", "de"), /Noch keine öffentliche Firmware oder Gerätefreigabe/);
+  assert.match(renderPage("", "de"), /Technische Basis steht/);
+  assert.match(renderPage("", "de"), /Stand nach fünf Tagen/);
+  assert.match(renderPage("", "de"), /Softwaregetestet/);
+  assert.match(renderPage("", "de"), /Nächste fünf Tage/);
   assert.match(renderPage("", "en"), /Concept illustration/);
-  assert.match(renderPage("", "en"), /No public firmware or device release yet/);
+  assert.match(renderPage("", "en"), /Technical foundation in place/);
+  assert.match(renderPage("", "en"), /Status after five days/);
+  assert.match(renderPage("", "en"), /Next five days/);
 });
 
 test("hardware page identifies the exact planned capacitive board without claiming verification", () => {
