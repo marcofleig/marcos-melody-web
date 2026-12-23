@@ -52,7 +52,7 @@ test("how-it-works page explains the control path without claiming audio playbac
 
 test("development page distinguishes completed, simulated and pending work", () => {
   const german = renderPage("entwicklung", "de");
-  assert.match(german, /Nach fünf Tagen steht die technische Projektbasis/);
+  assert.match(german, /Die technische Projektbasis steht/);
   assert.match(german, /status-done/);
   assert.match(german, /status-simulated/);
   assert.match(german, /status-pending/);
@@ -74,13 +74,13 @@ test("site has no externally hosted runtime assets or tracking hooks", () => {
 test("homepage labels the device artwork and project maturity in both languages", () => {
   assert.match(renderPage("", "de"), /Konzeptdarstellung/);
   assert.match(renderPage("", "de"), /Technische Basis steht/);
-  assert.match(renderPage("", "de"), /Stand nach fünf Tagen/);
+  assert.match(renderPage("", "de"), /Die Software steht/);
   assert.match(renderPage("", "de"), /Softwaregetestet/);
-  assert.match(renderPage("", "de"), /Nächste fünf Tage/);
+  assert.match(renderPage("", "de"), /Nächster Meilenstein/);
   assert.match(renderPage("", "en"), /Concept illustration/);
   assert.match(renderPage("", "en"), /Technical foundation in place/);
-  assert.match(renderPage("", "en"), /Status after five days/);
-  assert.match(renderPage("", "en"), /Next five days/);
+  assert.match(renderPage("", "en"), /The software is ready/);
+  assert.match(renderPage("", "en"), /Next milestone/);
 });
 
 test("hardware page identifies the exact planned capacitive board without claiming verification", () => {
