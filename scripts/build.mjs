@@ -6,6 +6,7 @@ import { navigation, pages } from "./site-data.mjs";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const output = join(root, "dist");
 const publicDir = join(root, "public");
+const siteUrl = "https://melody.fleig.net";
 
 const escapeHtml = (value) => String(value)
   .replaceAll("&", "&amp;")
@@ -13,105 +14,135 @@ const escapeHtml = (value) => String(value)
   .replaceAll(">", "&gt;")
   .replaceAll('"', "&quot;");
 
-function nav(active = "") {
-  return navigation.map(({ href, label }) => {
-    const current = href.includes(`/${active}/`) ? ' aria-current="page"' : "";
-    return `<a href="${href}"${current}>${escapeHtml(label)}</a>`;
+const phpString = (value) => `'${String(value).replaceAll("\\", "\\\\").replaceAll("'", "\\'")}'`;
+const languageHref = (href, locale) => `${href}${locale === "en" ? "?lang=en" : ""}`;
+
+function nav(locale, active = "") {
+  return navigation.map((item) => {
+    const current = item.key === active ? ' aria-current="page"' : "";
+    return `<a href="${languageHref(item.href, locale)}"${current}>${escapeHtml(item[locale])}</a>`;
   }).join("");
 }
 
-function layout({ title, description, active = "", content }) {
-  const fullTitle = title === "Marco’s Melody" ? title : `${title} | Marco’s Melody`;
-  return `<!doctype html>
-<html lang="de">
+function localized(de, en) {
+  return `<?php if ($lang === 'en'): ?>${en}<?php else: ?>${de}<?php endif; ?>`;
+}
+
+function languageSwitch(path) {
+  return `<div class="language-switcher" aria-label="Language / Sprache">
+    <a href="${path}?lang=de" lang="de"<?= $lang === 'de' ? ' aria-current="true"' : '' ?>>DE</a>
+    <span aria-hidden="true">/</span>
+    <a href="${path}?lang=en" lang="en"<?= $lang === 'en' ? ' aria-current="true"' : '' ?>>EN</a>
+  </div>`;
+}
+
+function layout({ path, active = "", de, en, contentDe, contentEn, depth = 0 }) {
+  const requirePath = depth === 0 ? "__DIR__ . '/includes/config.php'" : "dirname(__DIR__) . '/includes/config.php'";
+  const meta = `$page_meta = [
+  'de' => ['title' => ${phpString(de.title)}, 'description' => ${phpString(de.description)}],
+  'en' => ['title' => ${phpString(en.title)}, 'description' => ${phpString(en.description)}]
+];
+$meta = $page_meta[$lang];
+$page_path = ${phpString(path)};
+$canonical = '${siteUrl}' . $page_path . ($lang === 'en' ? '?lang=en' : '');`;
+  const headerDe = `<a class="brand" href="/" aria-label="Marco’s Melody – Startseite"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Marco’s <strong>Melody</strong></span></a><div class="header-actions"><nav class="desktop-nav" aria-label="Hauptnavigation">${nav("de", active)}</nav>${languageSwitch(path)}<details class="menu"><summary>Menü</summary><nav aria-label="Hauptnavigation">${nav("de", active)}</nav></details></div>`;
+  const headerEn = `<a class="brand" href="/?lang=en" aria-label="Marco’s Melody – Home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Marco’s <strong>Melody</strong></span></a><div class="header-actions"><nav class="desktop-nav" aria-label="Main navigation">${nav("en", active)}</nav>${languageSwitch(path)}<details class="menu"><summary>Menu</summary><nav aria-label="Main navigation">${nav("en", active)}</nav></details></div>`;
+  const footerDe = `<div><a class="brand footer-brand" href="/">Marco’s <strong>Melody</strong></a><p>Personal Music Terminal</p></div><div class="footer-links"><a href="/datenschutz/">Datenschutz</a><a href="/hinweise/">Projekt- &amp; Diensthinweise</a></div>`;
+  const footerEn = `<div><a class="brand footer-brand" href="/?lang=en">Marco’s <strong>Melody</strong></a><p>Personal Music Terminal</p></div><div class="footer-links"><a href="/datenschutz/?lang=en">Privacy</a><a href="/hinweise/?lang=en">Project &amp; service notices</a></div>`;
+
+  return `<?php
+require ${requirePath};
+${meta}
+?>
+<!doctype html>
+<html lang="<?= h($lang) ?>">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="${escapeHtml(description)}">
+    <meta name="description" content="<?= h($meta['description']) ?>">
     <meta name="theme-color" content="#071313">
-    <title>${escapeHtml(fullTitle)}</title>
+    <meta name="robots" content="index, follow">
+    <title><?= h($meta['title']) ?></title>
+    <link rel="canonical" href="<?= h($canonical) ?>">
+    <link rel="alternate" hreflang="de" href="${siteUrl}${path}">
+    <link rel="alternate" hreflang="en" href="${siteUrl}${path}?lang=en">
+    <link rel="alternate" hreflang="x-default" href="${siteUrl}${path}">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
-    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-    <header class="site-header">
-      <a class="brand" href="/" aria-label="Marco’s Melody – Startseite">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>Marco’s <strong>Melody</strong></span>
-      </a>
-      <details class="menu">
-        <summary>Menü</summary>
-        <nav aria-label="Hauptnavigation">${nav(active)}</nav>
-      </details>
-      <nav class="desktop-nav" aria-label="Hauptnavigation">${nav(active)}</nav>
-    </header>
-    <main id="inhalt">${content}</main>
+    <a class="skip-link" href="#inhalt">${localized("Zum Inhalt springen", "Skip to content")}</a>
+    <header class="site-header">${localized(headerDe, headerEn)}</header>
+    <main id="inhalt">${localized(contentDe, contentEn)}</main>
     <footer class="site-footer">
-      <div><a class="brand footer-brand" href="/">Marco’s <strong>Melody</strong></a><p>Personal Music Terminal</p></div>
-      <div class="footer-links"><a href="/datenschutz/">Datenschutz</a><a href="/hinweise/">Projekt- &amp; Diensthinweise</a></div>
+      ${localized(footerDe, footerEn)}
       <p class="legal">Marco’s Melody is an independent personal DIY project. It is not affiliated with or endorsed by Spotify, Sonos or other music services.</p>
     </footer>
   </body>
 </html>`;
 }
 
-function homePage() {
-  const cards = [
+function deviceArtwork(locale) {
+  return `<div class="device-stage" aria-label="${locale === "de" ? "Konzeptdarstellung des geplanten Hochkant-Touchscreens" : "Concept illustration of the planned portrait touchscreen"}">
+    <p class="concept-label">${locale === "de" ? "Konzeptdarstellung" : "Concept illustration"}</p><div class="glow"></div>
+    <div class="device"><div class="device-screen"><div class="screen-top"><span>09:41</span><span>● ●</span></div><div class="album-art"><span class="wave one"></span><span class="wave two"></span><span class="wave three"></span></div><div class="track"><small>NOW PLAYING</small><strong>Morning Current</strong><span>Marco’s Home</span></div><div class="progress"><i></i></div><div class="controls" aria-hidden="true"><span>‹</span><b>▶</b><span>›</span></div></div></div>
+    <span class="annotation a1">Touch display<i></i></span><span class="annotation a2">ESP32-S3<i></i></span>
+  </div>`;
+}
+
+function homeContent(locale) {
+  const en = locale === "en";
+  const query = en ? "?lang=en" : "";
+  const cards = en ? [
+    ["01", "Project idea", "A calm, dedicated control surface for music at home.", `/projektidee/${query}`],
+    ["02", "Development", "What is in place—and what still needs real-hardware verification.", `/entwicklung/${query}`],
+    ["03", "Build it", "Hardware, assembly and setup once they are verified.", `/hardware/${query}`]
+  ] : [
     ["01", "Projektidee", "Ein ruhiges, festes Bedienelement für Musik zuhause.", "/projektidee/"],
     ["02", "Entwicklungsstand", "Was bereits steht – und was noch auf echter Hardware geprüft wird.", "/entwicklung/"],
     ["03", "Selbst bauen", "Hardware, Montage und Einrichtung, sobald verifiziert.", "/hardware/"]
   ];
-  const content = `
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> Personal Music Terminal</p>
-        <h1>Music at home.<br><em>At your fingertips.</em></h1>
-        <p class="lead">A free DIY touchscreen for controlling music at home—independent of your phone in everyday use.</p>
-        <div class="actions"><a class="button primary" href="/projektidee/">Projekt entdecken <span aria-hidden="true">→</span></a><a class="button quiet" href="/entwicklung/">Aktueller Stand</a></div>
-        <p class="status"><span aria-hidden="true"></span><strong>Entwicklungsprojekt:</strong> Noch keine öffentliche Firmware oder Gerätefreigabe.</p>
-      </div>
-      <div class="device-stage" aria-label="Konzeptdarstellung des geplanten Hochkant-Touchscreens">
-        <p class="concept-label">Konzeptdarstellung</p>
-        <div class="glow"></div>
-        <div class="device">
-          <div class="device-screen">
-            <div class="screen-top"><span>09:41</span><span>● ●</span></div>
-            <div class="album-art"><span class="wave one"></span><span class="wave two"></span><span class="wave three"></span></div>
-            <div class="track"><small>NOW PLAYING</small><strong>Morning Current</strong><span>Marco’s Home</span></div>
-            <div class="progress"><i></i></div>
-            <div class="controls" aria-hidden="true"><span>‹</span><b>▶</b><span>›</span></div>
-          </div>
-        </div>
-        <span class="annotation a1">Touch display<i></i></span><span class="annotation a2">ESP32-S3<i></i></span>
-      </div>
-    </section>
-    <section class="principles" aria-labelledby="principles-title">
-      <p class="eyebrow"><span></span> Die Idee</p>
-      <div class="section-heading"><h2 id="principles-title">Einfach Musik.<br>Ohne Ablenkung.</h2><p>Marco’s Melody konzentriert sich auf eine Aufgabe: Musik zuhause angenehm steuern. Persönlich gebaut, nichtkommerziell und offen für wechselnde Musik-Connectoren.</p></div>
-      <div class="card-grid">${cards.map(([number, title, text, href]) => `<article><span>${number}</span><h3>${title}</h3><p>${text}</p><a href="${href}" aria-label="Mehr über ${title}">Mehr erfahren →</a></article>`).join("")}</div>
-    </section>
-    <section class="boundaries" aria-labelledby="boundaries-title">
-      <div><p class="eyebrow"><span></span> Bewusst persönlich</p><h2 id="boundaries-title">DIY, nicht Produkt.</h2></div>
-      <ul><li><strong>Kostenlos &amp; nichtkommerziell</strong><span>Keine Geräte, Bausätze oder vorgeflashten Boards.</span></li><li><strong>Dein Konto, deine Client-ID</strong><span>Keine gemeinsam genutzten Musikdienst-Zugangsdaten.</span></li><li><strong>Datensparsam geplant</strong><span>Kein Tracking; Autorisierung später direkt im Browser.</span></li></ul>
-    </section>`;
-  return layout({ title: "Marco’s Melody", description: "Marco’s Melody ist ein kostenloses DIY-Touchscreen-Terminal zur Musiksteuerung zuhause.", content });
+  return `<section class="hero"><div class="hero-copy"><p class="eyebrow"><span></span> Personal Music Terminal</p><h1>${en ? "Music at home.<br><em>At your fingertips.</em>" : "Musik zuhause.<br><em>Direkt zur Hand.</em>"}</h1><p class="lead">${en ? "A free DIY touchscreen for controlling music at home—independent of your phone in everyday use." : "Ein kostenloses DIY-Touchscreen-Terminal zur selbständigen Musiksteuerung zuhause – im Alltag unabhängig vom Smartphone."}</p><div class="actions"><a class="button primary" href="/projektidee/${query}">${en ? "Explore the project" : "Projekt entdecken"} <span aria-hidden="true">→</span></a><a class="button quiet" href="/entwicklung/${query}">${en ? "Current status" : "Aktueller Stand"}</a></div><p class="status"><span aria-hidden="true"></span><strong>${en ? "Development project:" : "Entwicklungsprojekt:"}</strong> ${en ? "No public firmware or device release yet." : "Noch keine öffentliche Firmware oder Gerätefreigabe."}</p></div>${deviceArtwork(locale)}</section>
+  <section class="principles" aria-labelledby="principles-title-${locale}"><p class="eyebrow"><span></span> ${en ? "The idea" : "Die Idee"}</p><div class="section-heading"><h2 id="principles-title-${locale}">${en ? "Simply music.<br>Without distraction." : "Einfach Musik.<br>Ohne Ablenkung."}</h2><p>${en ? "Marco’s Melody focuses on one job: making music at home pleasant to control. Personally built, non-commercial and open to changing music connectors." : "Marco’s Melody konzentriert sich auf eine Aufgabe: Musik zuhause angenehm steuern. Persönlich gebaut, nichtkommerziell und offen für wechselnde Musik-Connectoren."}</p></div><div class="card-grid">${cards.map(([number, title, text, href]) => `<article><span>${number}</span><h3>${title}</h3><p>${text}</p><a href="${href}" aria-label="${en ? "Learn more about" : "Mehr über"} ${title}">${en ? "Learn more" : "Mehr erfahren"} →</a></article>`).join("")}</div></section>
+  <section class="boundaries" aria-labelledby="boundaries-title-${locale}"><div><p class="eyebrow"><span></span> ${en ? "Deliberately personal" : "Bewusst persönlich"}</p><h2 id="boundaries-title-${locale}">${en ? "DIY, not a product." : "DIY, nicht Produkt."}</h2></div><ul><li><strong>${en ? "Free & non-commercial" : "Kostenlos & nichtkommerziell"}</strong><span>${en ? "No devices, kits or pre-flashed boards." : "Keine Geräte, Bausätze oder vorgeflashten Boards."}</span></li><li><strong>${en ? "Your account, your client ID" : "Dein Konto, deine Client-ID"}</strong><span>${en ? "No shared music-service credentials." : "Keine gemeinsam genutzten Musikdienst-Zugangsdaten."}</span></li><li><strong>${en ? "Privacy-minded by design" : "Datensparsam geplant"}</strong><span>${en ? "No tracking; authorization is planned to run in the browser." : "Kein Tracking; Autorisierung später direkt im Browser."}</span></li></ul></section>`;
 }
 
-function detailPage(page) {
-  const content = `<section class="page-hero"><p class="eyebrow"><span></span> ${escapeHtml(page.eyebrow)}</p><h1>${escapeHtml(page.title)}</h1><p class="lead">${escapeHtml(page.intro)}</p><div class="development-note"><strong>Entwicklungsstand</strong><span>Inhalte dieser Seite werden mit dem verifizierten Hardwarestand ergänzt.</span></div></section><section class="content-grid">${page.sections.map(([heading, text], index) => `<article><span>0${index + 1}</span><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(text)}</p></article>`).join("")}</section><section class="next-link"><p>Weiterlesen</p><a href="/entwicklung/">Aktuellen Entwicklungsstand ansehen <span aria-hidden="true">→</span></a></section>`;
-  return layout({ title: page.title, description: page.intro, active: page.slug, content });
+function detailContent(content, locale) {
+  const en = locale === "en";
+  return `<section class="page-hero"><p class="eyebrow"><span></span> ${escapeHtml(content.eyebrow)}</p><h1>${escapeHtml(content.title)}</h1><p class="lead">${escapeHtml(content.intro)}</p><div class="development-note"><strong>${en ? "Development status" : "Entwicklungsstand"}</strong><span>${en ? "This page will be completed alongside verified hardware progress." : "Inhalte dieser Seite werden mit dem verifizierten Hardwarestand ergänzt."}</span></div></section><section class="content-grid sections-${content.sections.length}">${content.sections.map(([heading, text], index) => `<article><span>${String(index + 1).padStart(2, "0")}</span><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(text)}</p></article>`).join("")}</section><section class="next-link"><p>${en ? "Continue" : "Weiterlesen"}</p><a href="/entwicklung/${en ? "?lang=en" : ""}">${en ? "View current development status" : "Aktuellen Entwicklungsstand ansehen"} <span aria-hidden="true">→</span></a></section>`;
 }
+
+const phpConfig = `<?php
+$requested_language = $_GET['lang'] ?? 'de';
+$lang = in_array($requested_language, ['de', 'en'], true) ? $requested_language : 'de';
+function h(string $value): string { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); }
+`;
 
 await rm(output, { recursive: true, force: true });
-await mkdir(output, { recursive: true });
+await mkdir(join(output, "includes"), { recursive: true });
 await cp(publicDir, output, { recursive: true });
-await writeFile(join(output, "index.html"), homePage());
+await writeFile(join(output, "includes", "config.php"), phpConfig);
+await writeFile(join(output, "index.php"), layout({
+  path: "/", de: { title: "Marco’s Melody", description: "Marco’s Melody ist ein kostenloses DIY-Touchscreen-Terminal zur Musiksteuerung zuhause." },
+  en: { title: "Marco’s Melody", description: "Marco’s Melody is a free DIY touchscreen terminal for controlling music at home." },
+  contentDe: homeContent("de"), contentEn: homeContent("en")
+}));
 
 for (const page of pages) {
   const directory = join(output, page.slug);
   await mkdir(directory, { recursive: true });
-  await writeFile(join(directory, "index.html"), detailPage(page));
+  await writeFile(join(directory, "index.php"), layout({
+    path: `/${page.slug}/`, active: page.key, depth: 1,
+    de: { title: `${page.de.title} | Marco’s Melody`, description: page.de.intro },
+    en: { title: `${page.en.title} | Marco’s Melody`, description: page.en.intro },
+    contentDe: detailContent(page.de, "de"), contentEn: detailContent(page.en, "en")
+  }));
 }
 
-console.log(`Built ${pages.length + 1} pages in dist/`);
+const sitemapEntries = [{ path: "/" }, ...pages.map((page) => ({ path: `/${page.slug}/` }))]
+  .map(({ path }) => `  <url><loc>${siteUrl}${path}</loc><xhtml:link rel="alternate" hreflang="de" href="${siteUrl}${path}"/><xhtml:link rel="alternate" hreflang="en" href="${siteUrl}${path}?lang=en"/></url>\n  <url><loc>${siteUrl}${path}?lang=en</loc><xhtml:link rel="alternate" hreflang="de" href="${siteUrl}${path}"/><xhtml:link rel="alternate" hreflang="en" href="${siteUrl}${path}?lang=en"/></url>`)
+  .join("\n");
+await writeFile(join(output, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapEntries}\n</urlset>\n`);
+await writeFile(join(output, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
+
+console.log(`Built ${pages.length + 1} bilingual PHP pages in dist/`);
