@@ -25,7 +25,7 @@ test("every page renders accessible German and English documents", () => {
       assert.match(html, /<meta name="viewport"/);
       assert.match(html, /<a class="skip-link" href="#inhalt">/);
       assert.equal((html.match(/<h1/g) || []).length, 1, `${slug || "home"} ${lang} must contain one h1`);
-      assert.match(html, /Marco’s Melody is an independent personal DIY project/);
+      assert.match(html, lang === "de" ? /ein unabhängiges, persönliches DIY-Projekt/ : /an independent personal DIY project/);
       assert.match(html, /hreflang="de"/);
       assert.match(html, /hreflang="en"/);
     }
@@ -35,28 +35,21 @@ test("every page renders accessible German and English documents", () => {
 test("language parameter changes content without changing page paths", () => {
   const german = renderPage("projektidee", "de");
   const english = renderPage("projektidee", "en");
-  assert.match(german, /Musik steuern, ohne ständig zum Smartphone zu greifen/);
-  assert.match(english, /Control music without reaching for your phone every time/);
+  assert.match(german, /Musik zuhause\. Das Handy bleibt in der Tasche/);
+  assert.match(english, /Music at home\. Your phone stays in your pocket/);
   assert.match(english, /href="\/projektidee\/\?lang=de"/);
   assert.match(english, /href="\/projektidee\/\?lang=en"/);
 });
 
-test("how-it-works page explains the control path without claiming audio playback", () => {
-  const german = renderPage("funktionsweise", "de");
-  const english = renderPage("funktionsweise", "en");
-  assert.match(german, /Melody überträgt keinen Audiostream/);
-  assert.match(german, /Lautsprecher erhält den Audiostream direkt/);
-  assert.match(english, /Melody does not carry the audio stream/);
-  assert.match(english, /speaker receives its audio stream directly/);
-});
-
-test("development page distinguishes completed, simulated and pending work", () => {
-  const german = renderPage("entwicklung", "de");
-  assert.match(german, /Die Spotify-Steuerung steht/);
-  assert.match(german, /status-done/);
-  assert.match(german, /status-simulated/);
-  assert.match(german, /status-pending/);
-  assert.match(german, /Apple Music über Sonos/);
+test("playback and status explain the finished setup in both languages", () => {
+  for (const lang of ["de", "en"]) {
+    const playback = renderPage("funktionsweise", lang);
+    const status = renderPage("entwicklung", lang);
+    assert.match(playback, /Spotify Connect/);
+    assert.match(playback, lang === "de" ? /Apple Music über Sonos/ : /Apple Music via Sonos/);
+    assert.match(playback, lang === "de" ? /Sonos-Favoriten/ : /Sonos Favorites/);
+    assert.match(status, lang === "de" ? /Melody ist fertig und läuft zuhause/ : /Melody is finished and running at home/);
+  }
 });
 
 test("site has no externally hosted runtime assets or tracking hooks", () => {
@@ -71,27 +64,21 @@ test("site has no externally hosted runtime assets or tracking hooks", () => {
   }
 });
 
-test("homepage labels the device artwork and project maturity in both languages", () => {
+test("homepage presents phone-free use and the illustration in both languages", () => {
   assert.match(renderPage("", "de"), /Konzeptdarstellung/);
-  assert.match(renderPage("", "de"), /Spotify-Steuerung umgesetzt/);
-  assert.match(renderPage("", "de"), /Was heute schon läuft/);
-  assert.match(renderPage("", "de"), /Softwaregetestet/);
-  assert.match(renderPage("", "de"), /Das Handy kann in der Tasche bleiben/);
+  assert.match(renderPage("", "de"), /Handy in der Tasche/);
   assert.match(renderPage("", "en"), /Concept illustration/);
-  assert.match(renderPage("", "en"), /Spotify control implemented/);
-  assert.match(renderPage("", "en"), /What already works/);
-  assert.match(renderPage("", "en"), /Your phone can stay in your pocket/);
+  assert.match(renderPage("", "en"), /Phone in your pocket/);
 });
 
-test("hardware page identifies the exact planned capacitive board without claiming verification", () => {
+test("hardware page identifies the capacitive board and links the datasheet", () => {
   const german = renderPage("hardware", "de");
   const english = renderPage("hardware", "en");
   assert.match(german, /Guition JC4827W543/);
-  assert.match(german, /physische Verifikation/);
-  assert.match(german, /Noch kein Kauflink/);
-  assert.match(english, /capacitive Guition JC4827W543/);
-  assert.match(english, /physical verification/);
-  assert.match(english, /official manufacturer datasheet/);
+  assert.match(german, /kapazitivem Touch/);
+  assert.match(german, /Datenblatt öffnen/);
+  assert.match(english, /capacitive-touch Guition JC4827W543/);
+  assert.match(english, /Open the datasheet/);
 });
 
 test("generated files do not contain secrets or private keys", async () => {

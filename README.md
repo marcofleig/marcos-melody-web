@@ -4,7 +4,7 @@ Website für **Marco’s Melody – Personal Music Terminal**. Das Projekt ist v
 
 ## Status
 
-Frühe, öffentlich erreichbare Projektwebsite. Es gibt noch keinen Web-Flasher und keinen Gerätebereich. Inhalte zu Hardware und Funktionen sind als Entwicklungsstand gekennzeichnet, bis sie auf echter Hardware verifiziert sind.
+Zweisprachige Projektwebsite zum fertigen persönlichen Musikterminal. Sie dokumentiert die Bedienung von Spotify, Sonos und Apple Music über Sonos, die Hardware und die Ersteinrichtung. Die Firmware wird separat privat verwaltet.
 
 ## Technischer Ansatz
 
@@ -43,7 +43,7 @@ Der Build liegt in `dist/`. `npm test` erzeugt ihn erneut und prüft beide Sprac
 
 - Startseite
 - Projektidee
-- aktueller Entwicklungsstand
+- Projektstand
 - Hardware und Stückliste
 - Bauanleitung
 - Einrichtung
@@ -81,8 +81,8 @@ Dokumentationsstand: 23. Dezember 2026
 
 ## Veröffentlichung
 
-Die Projektwebsite wurde mit Marcos ausdrücklicher Freigabe veröffentlicht. Neue Aussagen über noch nicht hardwareverifizierte Funktionen müssen weiterhin deutlich als Entwicklungsstand gekennzeichnet bleiben.
+Die Projektwebsite wurde mit Marcos ausdrücklicher Freigabe veröffentlicht. Die Seite beschreibt den von Marco bestätigten Funktionsumfang seines Geräts.
 
 ## Rechtlicher Hinweis
 
-Marco’s Melody is an independent personal DIY project. It is not affiliated with or endorsed by Spotify, Sonos or other music services.
+Marco’s Melody is an independent personal DIY project. It is not affiliated with or endorsed by Spotify, Sonos, Apple or other music services.

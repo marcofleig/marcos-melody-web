@@ -1,105 +1,221 @@
 export const navigation = [
   { key: "project", href: "/projektidee/", de: "Projektidee", en: "Project idea" },
-  { key: "how", href: "/funktionsweise/", de: "Funktionsweise", en: "How it works" },
-  { key: "status", href: "/entwicklung/", de: "Entwicklungsstand", en: "Development" },
+  { key: "how", href: "/funktionsweise/", de: "Wiedergabe", en: "Playback" },
   { key: "hardware", href: "/hardware/", de: "Hardware", en: "Hardware" },
-  { key: "build", href: "/bauanleitung/", de: "Bauanleitung", en: "Build guide" },
-  { key: "setup", href: "/einrichtung/", de: "Einrichtung", en: "Setup" },
-  { key: "updates", href: "/updates/", de: "Updates", en: "Updates" },
-  { key: "help", href: "/hilfe/", de: "Hilfe", en: "Help" }
+  { key: "setup", href: "/einrichtung/", de: "Einrichtung", en: "Setup" }
 ];
 
 export const pages = [
   {
     key: "project", slug: "projektidee",
     de: {
-      eyebrow: "Warum Melody?", title: "Musik steuern, ohne ständig zum Smartphone zu greifen.",
-      intro: "Marco’s Melody ist ein persönliches DIY-Musikterminal für zuhause: ein eigener Touchscreen für die alltägliche Bedienung, ruhig gestaltet und auf das Wesentliche konzentriert.",
+      eyebrow: "Projektidee",
+      title: "Musik zuhause. Das Handy bleibt in der Tasche.",
+      intro: "Melody ist mein Musikterminal für zuhause. Ein fester Touchscreen, an dem ich Musik starte, den Raum wechsle oder kurz leiser drehe.",
       sections: [
-        ["Ein eigenes Bediengerät", "Musik läuft zuhause oft über Lautsprecher oder andere Wiedergabegeräte – gesteuert wird sie trotzdem immer wieder über das Smartphone. Melody soll diese alltägliche Bedienung auf ein festes, sofort verfügbares Gerät verlagern."],
-        ["Nicht die Abspielquelle", "Das Terminal ist als Fernbedienung für Musikdienste und kompatible Wiedergabegeräte gedacht. Es soll Musik auswählen und steuern, nicht selbst zum Lautsprecher oder zur dauerhaften Audioquelle werden."],
-        ["Unabhängig im Alltag", "Ein Smartphone oder Computer kann für die erstmalige Einrichtung und Autorisierung nötig sein. Danach soll die normale Musiksteuerung direkt am Terminal möglich sein – ohne zuerst ein persönliches Gerät suchen, entsperren oder eine App öffnen zu müssen."],
-        ["Connectoren statt Abhängigkeit", "Spotify ist der erste in der Firmware umgesetzte Connector. Apple Music über Sonos wird als Mac-Prototyp erprobt. Er gehört aber weder zum Produktnamen noch zur Identität des Projekts. Connectoren sollen später geändert, entfernt oder durch andere Dienste ersetzt werden können."],
-        ["Persönlicher Selbstbau", "Marco’s Melody ist ein kostenloses, nichtkommerzielles DIY-Projekt. Es werden keine Geräte, Bausätze oder vorgeflashten Boards verkauft. Unterstützung ist auf den persönlichen, identischen Selbstbau begrenzt."],
-        ["Ein Zielbild, kein Produktversprechen", "Display, Touch, WLAN und Musiksteuerung werden erst dann als bestätigt bezeichnet, wenn die vollständige Kette auf echter Hardware geprüft wurde. Bis dahin dokumentiert diese Website transparent den Entwicklungsstand."]
+        ["Ein fester Platz für Musik","Die Bedienung ist für kurze Handgriffe gedacht. Ein Blick zeigt, was läuft. Ein Tipp pausiert die Wiedergabe."],
+        ["Für die Anlage, die schon da ist","Melody steuert kompatible Wiedergabegeräte über WLAN. Die Musik kommt aus den vorhandenen Lautsprechern."]
       ]
     },
     en: {
-      eyebrow: "Why Melody?", title: "Control music without reaching for your phone every time.",
-      intro: "Marco’s Melody is a personal DIY music terminal for the home: a dedicated touchscreen for everyday control, designed to feel calm and focused.",
+      eyebrow: "Project idea",
+      title: "Music at home. Your phone stays in your pocket.",
+      intro: "Melody is my dedicated music touchscreen at home. I use it to start music, switch rooms or turn the volume down.",
       sections: [
-        ["A dedicated controller", "Music at home often plays through speakers or other playback devices, yet control repeatedly falls back to a phone. Melody is intended to move that everyday interaction to a fixed device that is always ready."],
-        ["Not the audio source", "The terminal is designed as a controller for music services and compatible playback devices. It should select and control music, not become the speaker or the permanent audio source itself."],
-        ["Independent in everyday use", "A phone or computer may still be needed for initial setup and authorization. After that, normal music control should happen directly on the terminal—without finding, unlocking and opening an app on a personal device."],
-        ["Connectors, not dependency", "Spotify is the first connector implemented in firmware, but it is not part of the project name or identity. Connectors should be replaceable, removable or complemented by other services later."],
-        ["A personal DIY build", "Marco’s Melody is a free, non-commercial DIY project. No devices, kits or pre-flashed boards are sold. Help is limited to the personal, identical self-build."],
-        ["A direction, not a product promise", "Display, touch, Wi-Fi and music control are only described as confirmed after the complete chain has been tested on real hardware. Until then, this website reports the development status transparently."]
+        ["One place for music","The controls are designed for quick interactions. A glance tells you what’s playing. A tap pauses it."],
+        ["Built around the speakers you already have","Melody controls compatible players over Wi-Fi. Your existing speakers play the music."]
       ]
     }
   },
   {
     key: "how", slug: "funktionsweise",
-    de: { eyebrow: "So funktioniert Melody", title: "Steuern statt selbst abspielen.", intro: "Melody ist als persönliche Bedienoberfläche zwischen Mensch, Musikdienst und vorhandenem Wiedergabegerät gedacht. Der Lautsprecher erhält den Audiostream direkt vom Musikdienst.", sections: [["Musik auswählen", "Auf dem Touchscreen werden Wiedergabestatus, Titelinformationen und verfügbare Bedienfunktionen dargestellt. Die Oberfläche ist für die tägliche Nutzung im Hochformat entworfen."], ["Persönlich verbinden", "Jeder Selbstbauer verbindet sein eigenes Konto mit einer eigenen Client-ID. Die PKCE-Autorisierung benötigt kein gemeinsam hinterlegtes Client-Secret."], ["Befehle senden", "Melody fragt den Wiedergabestatus über den jeweiligen Connector ab und sendet Bedienbefehle wie Start, Pause, vorheriger oder nächster Titel, Lautstärke und Raumwahl."], ["Direkt zum Lautsprecher", "Melody überträgt keinen Audiostream. Bei Spotify Connect spielt beispielsweise ein kompatibler Lautsprecher wie Sonos die Musik direkt vom Dienst ab; das Terminal bleibt die Fernbedienung."], ["Im Alltag eigenständig", "Smartphone oder Computer können für die erste Einrichtung erforderlich sein. Danach soll die normale Bedienung direkt am Melody-Terminal möglich sein."], ["Austauschbare Connectoren", "Spotify ist der erste in der Firmware umgesetzte Connector, aber nicht Teil der Produktidentität. Die Architektur soll Musikdienste später ergänzen, ersetzen oder gezielt deaktivieren können."]] },
-    en: { eyebrow: "How Melody works", title: "Control, rather than play the audio itself.", intro: "Melody is designed as a personal interface between the user, a music service and an existing playback device. The speaker receives its audio stream directly from the music service.", sections: [["Choose music", "The touchscreen presents playback status, track information and the available controls. Its portrait interface is designed for everyday use."], ["Connect personally", "Every builder connects their own account with their own client ID. PKCE authorization does not require a shared client secret."], ["Send commands", "Melody reads playback state through the relevant connector and sends controls such as play, pause, previous or next track, volume and room selection."], ["Direct to the speaker", "Melody does not carry the audio stream. With Spotify Connect, for example, a compatible speaker such as Sonos plays directly from the service while the terminal remains the controller."], ["Independent in daily use", "A phone or computer may be required for initial setup. After that, normal control is intended to happen directly on the Melody terminal."], ["Replaceable connectors", "Spotify is the first connector implemented in firmware, but it is not part of the product identity. The architecture is intended to allow music services to be added, replaced or selectively disabled later."]] }
+    de: {
+      eyebrow: "So funktioniert Melody",
+      title: "Am Touchscreen tippen. Im Raum hören.",
+      intro: "Am Display wählst du die Quelle und den Raum, siehst Titel und Cover und steuerst die Wiedergabe direkt.",
+      sections: [
+        ["Spotify Connect","Wähle ein kompatibles Wiedergabegerät und steuere die Spotify-Wiedergabe am Display."],
+        ["Sonos im Heimnetz","Wähle einen Sonos-Raum und bediene die Wiedergabe in deinem lokalen Netzwerk."],
+        ["Apple Music über Sonos","Starte Apple-Music-Alben oder Playlists aus deinen Sonos-Favoriten. Sonos übernimmt den Audiostream."]
+      ]
+    },
+    en: {
+      eyebrow: "How it works",
+      title: "Tap the screen. Hear it in the room.",
+      intro: "Choose your source and room on the touchscreen, see the track and artwork, and control playback directly.",
+      sections: [
+        ["Spotify Connect","Select a compatible playback device and control Spotify from the display."],
+        ["Sonos on your network","Select a Sonos room and control playback over your local network."],
+        ["Apple Music via Sonos","Start Apple Music albums or playlists you’ve saved to Sonos Favorites. Sonos handles the audio stream."]
+      ]
+    }
   },
   {
     key: "status", slug: "entwicklung",
     de: {
-      eyebrow: "Aktueller Stand",
-      title: "Die Spotify-Steuerung steht. Sonos und Apple Music kommen dazu.",
-      intro: "Die Browser-Vorschau läuft mit Testdaten und die ESP32-Firmware lässt sich bauen. Die lokale Sonos-Erkennung funktioniert an echten Lautsprechern. Apple-Music-Favoriten werden auf dem Mac erprobt.",
+      eyebrow: "Projektstand",
+      title: "Melody ist fertig und läuft zuhause.",
+      intro: "Spotify, Sonos und Apple Music über Sonos lassen sich im Alltag direkt am Touchscreen bedienen. Das Handy kann nach der Einrichtung in der Tasche bleiben.",
       sections: [
-        ["Spotify-Steuerung", "Wiedergabestatus, Start und Pause, Titelsprung, Lautstärke und Spotify-Connect-Geräteauswahl sind in der Firmware umgesetzt. Die Browser-Vorschau läuft mit Testdaten. Der vollständige Ablauf wird noch am Touchscreen geprüft.", { status: "Umgesetzt", tone: "built" }],
-        ["Sonos im Heimnetz", "Die lokale Erkennung und das Auslesen von Wiedergabeinformationen wurden an echten Sonos-Lautsprechern geprüft. Als Nächstes folgen der Wiedergabetest und die Integration der lokalen Sonos-Steuerung am Touchscreen.", { status: "Erkennung geprüft", tone: "done" }],
-        ["Apple Music über Sonos", "Ein Mac-Prototyp listet vorhandene Apple-Music-Alben und Playlists aus den Sonos-Favoriten und kann die Wiedergabe für eine gewählte Gruppe anfordern. Der Code ist automatisiert getestet. Der Test am Lautsprecher und die Bedienung am Touchscreen stehen noch aus.", { status: "Mac-Prototyp", tone: "simulated" }],
-        ["Display, Touch & WLAN", "Display- und Touch-Treiber sind integriert. Die Firmware enthält die WLAN-Einrichtung und Kontowahl am Touchscreen. Der Test auf dem physischen Board steht noch aus.", { status: "Hardwaretest offen", tone: "pending" }]
+        ["Im Alltag","Musik starten und pausieren, Titel wechseln, Lautstärke regeln und einen Wiedergaberaum wählen."],
+        ["Öffentliche Projektseite","Hier findest du die Funktionsweise, die Hardware und den Ablauf der Einrichtung. Die Firmware gehört zum privaten Selbstbau."]
       ]
     },
     en: {
-      eyebrow: "Current status",
-      title: "Spotify control is in the firmware. Sonos and Apple Music are next.",
-      intro: "The browser preview runs with test data and the ESP32 firmware builds. Local Sonos discovery works on real speakers and Apple Music favorites are being prototyped on the Mac.",
+      eyebrow: "Project status",
+      title: "Melody is finished and running at home.",
+      intro: "Spotify, Sonos and Apple Music via Sonos are ready to use from the touchscreen. Once setup is complete, your phone can stay in your pocket.",
       sections: [
-        ["Spotify control", "The firmware implements playback status, transport controls, volume and Spotify Connect device selection. The browser preview runs with test data. The complete flow still needs a test on the touchscreen.", { status: "Implemented", tone: "built" }],
-        ["Sonos on the local network", "Local discovery and playback metadata have been checked on real Sonos players. Starting playback on the speakers and integrating local Sonos control into the touchscreen are next.", { status: "Discovery verified", tone: "done" }],
-        ["Apple Music via Sonos", "A Mac prototype lists existing Apple Music albums and playlists saved in Sonos Favorites and can request playback for a selected group. The code has automated tests. Playback on a real speaker and control from the touchscreen are pending.", { status: "Mac prototype", tone: "simulated" }],
-        ["Display, touch & Wi-Fi", "Display and touch drivers are integrated. The firmware includes Wi-Fi setup and account selection on the touchscreen. The physical board test is pending.", { status: "Hardware test pending", tone: "pending" }]
+        ["Everyday controls","Start and pause music, skip tracks, adjust the volume and pick a playback room."],
+        ["Public project site","Explore how Melody works, the hardware behind it and how setup works. The firmware is part of the private DIY build."]
       ]
     }
   },
   {
     key: "hardware", slug: "hardware",
-    de: { eyebrow: "Hardware & Stückliste", title: "Ein kompaktes Board für Display, Touch und Steuerung.", intro: "Als Referenzhardware ist die kapazitive Variante des Guition JC4827W543 mit ESP32-S3-N4R8 vorgesehen. Die technischen Daten sind recherchiert; die physische Verifikation am Melody-Gerät steht noch aus.", sections: [["ESP32-S3-Plattform", "Der Dual-Core-Controller arbeitet mit bis zu 240 MHz. WLAN und Bluetooth sind direkt auf dem Board integriert; zusätzliche Rechenhardware ist für das Terminal nicht vorgesehen."], ["Display & Touch", "Das 4,3-Zoll-IPS-Display bietet nativ 480 × 272 Pixel. Die kapazitive Variante verwendet einen GT911-Touchcontroller und wird ausdrücklich gegenüber der resistiven und touchlosen Ausführung unterschieden."], ["Speicher", "Die ausgewählte N4R8-Variante besitzt 4 MB Flash und 8 MB PSRAM. Ob dieser Speicher für die vollständige Oberfläche, sichere Updates und alle geplanten Funktionen ausreicht, wird mit dem realen Firmware-Build geprüft."], ["Hochformat", "Das Display wird wie beim geplanten Gehäuse hochkant montiert. Melody verwendet deshalb eine logische Anzeige- und Touchfläche von 272 × 480 Pixeln."], ["Versorgung & Gehäuse", "Das Board wird mit 5 V Kleinspannung betrieben. Die konkrete Stromversorgung, Kabel, Boardrevision und das Gehäuse werden erst nach einem reproduzierbaren Referenzaufbau Teil der verbindlichen Stückliste."], ["Noch kein Kauflink", "Ein Bezugslink folgt erst, wenn die gelieferte kapazitive Boardvariante auf echter Hardware geprüft wurde. So soll niemand versehentlich eine inkompatible Ausführung bestellen.", { label: "Offizielles Herstellerdatenblatt ansehen", url: "https://www.guition.com/icms/upload/fb081940d6fc11f09850077a33e1404f/FTPData/UEditor/file/2026121/1768961095791/JC4827W543%20Specifications-EN.pdf" }]] },
-    en: { eyebrow: "Hardware & bill of materials", title: "One compact board for display, touch and control.", intro: "The planned reference hardware is the capacitive Guition JC4827W543 variant with an ESP32-S3-N4R8. Its specifications have been researched; physical verification on the Melody device is still pending.", sections: [["ESP32-S3 platform", "The dual-core controller runs at up to 240 MHz. Wi-Fi and Bluetooth are integrated on the board; the terminal is not intended to require additional computing hardware."], ["Display & touch", "The 4.3-inch IPS display has a native resolution of 480 × 272 pixels. The capacitive variant uses a GT911 touch controller and must be distinguished from the resistive and non-touch versions."], ["Memory", "The selected N4R8 variant provides 4 MB of flash and 8 MB of PSRAM. Real firmware builds will determine whether this is sufficient for the complete interface, safe updates and all planned features."], ["Portrait format", "The display is mounted upright in the planned enclosure. Melody therefore uses a logical display and touch area of 272 × 480 pixels."], ["Power & enclosure", "The board uses a 5 V low-voltage supply. The exact power adapter, cables, board revision and enclosure will only become part of the binding bill of materials after a reproducible reference build."], ["No purchase link yet", "A purchase link will follow once the delivered capacitive board variant has been verified on real hardware. This avoids directing builders to an incompatible version by mistake.", { label: "View the official manufacturer datasheet", url: "https://www.guition.com/icms/upload/fb081940d6fc11f09850077a33e1404f/FTPData/UEditor/file/2026121/1768961095791/JC4827W543%20Specifications-EN.pdf" }]] }
+    de: {
+      eyebrow: "Hardware",
+      title: "4,3 Zoll für deine Musik.",
+      intro: "Die Basis ist das Guition JC4827W543 mit ESP32-S3-N4R8 und kapazitivem Touch.",
+      sections: [
+        ["Display","Das IPS-Panel sitzt hochkant. Melody nutzt 272 × 480 Pixel, der Touchcontroller ist ein GT911."],
+        ["Board","4 MB Flash, 8 MB PSRAM und WLAN sind auf dem Board integriert. Für die Versorgung nutzt es 5 V."],
+        ["Herstellerdaten","Das Datenblatt zeigt die Anschlüsse und die verfügbaren Touchvarianten.",{"label":"Datenblatt öffnen","url":"https://www.guition.com/icms/upload/fb081940d6fc11f09850077a33e1404f/FTPData/UEditor/file/2026121/1768961095791/JC4827W543%20Specifications-EN.pdf"}]
+      ]
+    },
+    en: {
+      eyebrow: "Hardware",
+      title: "A 4.3-inch screen for your music.",
+      intro: "Melody is based on the capacitive-touch Guition JC4827W543 with an ESP32-S3-N4R8.",
+      sections: [
+        ["Display","The IPS panel sits in portrait orientation. Melody uses 272 × 480 pixels with a GT911 touch controller."],
+        ["Board","The board includes 4 MB of flash, 8 MB of PSRAM and Wi-Fi. It uses a 5 V supply."],
+        ["Manufacturer specifications","The datasheet lists the connectors and touch variants.",{"label":"Open the datasheet","url":"https://www.guition.com/icms/upload/fb081940d6fc11f09850077a33e1404f/FTPData/UEditor/file/2026121/1768961095791/JC4827W543%20Specifications-EN.pdf"}]
+      ]
+    }
   },
   {
     key: "build", slug: "bauanleitung",
-    de: { eyebrow: "Bauanleitung", title: "Die Bauanleitung ist noch nicht freigegeben.", intro: "Eine bebilderte Schritt-für-Schritt-Anleitung entsteht erst aus einem vollständig geprüften Referenzaufbau.", sections: [["Geplanter Umfang", "Montage, Gehäuse, Stromversorgung, Erstprüfung und sichere Inbetriebnahme."], ["Voraussetzung", "Alle Schritte müssen am identischen Aufbau wiederholbar sein. Platzhalter werden nicht als fertige Anweisungen ausgegeben."], ["Sicherheit", "Arbeiten mit Netzspannung sind nicht Teil des DIY-Aufbaus. Verwendet wird eine geeignete, fertige Kleinspannungsversorgung."]] },
-    en: { eyebrow: "Build guide", title: "The build guide has not been released yet.", intro: "An illustrated step-by-step guide will be created from a fully verified reference build.", sections: [["Planned scope", "Assembly, enclosure, power supply, initial checks and safe commissioning."], ["Prerequisite", "Every step must be repeatable on the identical build. Placeholders are not presented as finished instructions."], ["Safety", "Work on mains voltage is not part of the DIY build. A suitable, ready-made low-voltage power supply is used."]] }
+    de: {
+      eyebrow: "Selbstbau",
+      title: "So ist Melody aufgebaut.",
+      intro: "Ein Displayboard im Hochformat, eine 5-V-Versorgung und WLAN bilden das Terminal. Die Musik läuft über den gewählten Lautsprecher.",
+      sections: [
+        ["Board auswählen","Achte beim Guition JC4827W543 auf die kapazitive Touchvariante."],
+        ["Firmware","Die Website dokumentiert den Aufbau. Die Melody-Firmware ist privat und steht hier nicht als Download zur Verfügung."]
+      ]
+    },
+    en: {
+      eyebrow: "DIY build",
+      title: "How Melody is put together.",
+      intro: "A portrait display board, a 5 V supply and Wi-Fi make up the terminal. Music plays through the selected speaker.",
+      sections: [
+        ["Choose the board","The build uses the capacitive version of the Guition JC4827W543. The model number alone does not identify the touch variant."],
+        ["Firmware","This site documents the build. Melody’s firmware is private and isn’t available to download here."]
+      ]
+    }
   },
   {
     key: "setup", slug: "einrichtung",
-    de: { eyebrow: "Einrichtung", title: "Persönliche Konten bleiben persönlich.", intro: "Jeder Selbstbauer verwendet sein eigenes Konto und seine eigene Client-ID. Es gibt keine gemeinsam genutzten Zugangsdaten.", sections: [["Einrichtung am Terminal", "In der Firmware sind WLAN-Einrichtung und Kontowahl am Touchscreen umgesetzt. Spotify wird bei der Ersteinrichtung im Browser autorisiert."], ["Datenschutzprinzip", "Spotify-Zugangsdaten werden nicht auf dem Webserver gespeichert. Die PKCE-Autorisierung erfolgt im Browser."], ["Noch nicht verfügbar", "Der Web-Flasher und die Geräteaktivierung sind bewusst noch nicht öffentlich. Sie folgen erst nach erfolgreicher Hardwareprüfung."]] },
-    en: { eyebrow: "Setup", title: "Personal accounts stay personal.", intro: "Every builder uses their own account and client ID. There are no shared service credentials.", sections: [["Setup on the terminal", "The firmware implements Wi-Fi setup and account selection on the touchscreen. Spotify authorization takes place in the browser during initial setup."], ["Privacy principle", "Spotify credentials are never stored on the web server. PKCE authorization takes place in the browser."], ["Not available yet", "The web flasher and device activation are deliberately not public. They will follow only after successful hardware verification."]] }
+    de: {
+      eyebrow: "Einrichtung",
+      title: "Einmal verbinden, danach direkt auflegen.",
+      intro: "Richte WLAN und deine Musikquellen einmal ein. Danach läuft die Bedienung direkt am Melody-Display.",
+      sections: [
+        ["WLAN und Sonos","Verbinde Melody mit dem WLAN. Für die lokale Sonos-Steuerung müssen Melody und die Sonos-Geräte im selben Heimnetz erreichbar sein."],
+        ["Spotify","Autorisiere dein eigenes Spotify-Konto bei der Ersteinrichtung im Browser. Danach wählst du das Wiedergabegerät am Terminal."],
+        ["Apple Music","Verbinde Apple Music mit Sonos. Speichere die gewünschten Alben oder Playlists in den Sonos-Favoriten. Danach kannst du sie in Melody anwählen."]
+      ]
+    },
+    en: {
+      eyebrow: "Setup",
+      title: "Connect once, then play from the touchscreen.",
+      intro: "Set up Wi-Fi and your music sources once. After that, use the Melody display for everyday control.",
+      sections: [
+        ["Wi-Fi and Sonos","Connect Melody to Wi-Fi. For local control, Melody and your Sonos devices need to be reachable on the same home network."],
+        ["Spotify","Authorize your own Spotify account in a browser during initial setup. Then choose the playback device on the terminal."],
+        ["Apple Music","Connect Apple Music to Sonos and save the albums or playlists you want in Sonos Favorites. You can then select them in Melody."]
+      ]
+    }
   },
   {
     key: "updates", slug: "updates",
-    de: { eyebrow: "Updates & Release Notes", title: "Fortschritte bei Spotify, Sonos und Apple Music.", intro: "Hier werden sichtbare Projektfortschritte, bekannte Grenzen und spätere Veröffentlichungen nachvollziehbar dokumentiert. Eine öffentliche Firmwareversion gibt es noch nicht.", sections: [["Neu auf der Projektseite", "Spotify-Steuerung in der Firmware, geprüfte Sonos-Erkennung und ein Mac-Prototyp für Apple Music über Sonos."], ["Website 0.3", "Konkrete Hardwarebeschreibung, transparenter Entwicklungsstatus, Projektfahrplan, Funktionsweise sowie ausführlichere Projekt- und Diensthinweise."], ["Website 0.2", "Vollständige deutsche und englische Inhalte, vertiefte Projektidee und direkter Sprachwechsel auf denselben Seitenpfaden."], ["Website 0.1", "Erste öffentliche Projektwebsite mit responsivem Design, HTTPS, automatisierten Tests und Git-basierter Bereitstellung zu Metanet."], ["Firmware – intern", "Firmwarearchitektur, Hochformat-Oberfläche, Display- und Touch-Treiber, USB-Einrichtung, Spotify-Connector und sichere Updatewege sind im privaten Projekt vorbereitet und werden automatisiert gebaut."], ["Bekannte Grenzen", "Die Sonos-Erkennung wurde an echten Lautsprechern geprüft. Der Mac-Prototyp für Apple Music über Sonos ist automatisiert getestet. Die Wiedergabe am Lautsprecher und der vollständige Test am physischen Touchscreen stehen noch aus. Eine öffentliche Firmware gibt es noch nicht."], ["Nächste Veröffentlichung", "Nach dem vollständigen Referenztest folgen verifizierte Stückliste, Bau- und Einrichtungsanleitung. Der Web-Flasher bleibt bis zur Freigabe geschlossen."]] },
-    en: { eyebrow: "Updates & release notes", title: "Progress on Spotify, Sonos and Apple Music.", intro: "Visible project progress, known limitations and future releases are documented here. There is no public firmware version yet.", sections: [["Website update", "Spotify control in the firmware, verified Sonos discovery and a Mac prototype for Apple Music via Sonos."], ["Website 0.3", "A concrete hardware description, transparent development status, project roadmap, how-it-works explanation and expanded project and service notices."], ["Website 0.2", "Complete German and English content, an expanded project idea and direct language switching on the same page paths."], ["Website 0.1", "The first public project website with responsive design, HTTPS, automated tests and Git-based deployment to Metanet."], ["Firmware—internal", "Firmware architecture, portrait interface, display and touch drivers, USB setup, Spotify connector and safe update paths are prepared in the private project and built automatically."], ["Known limitations", "Sonos discovery has been checked on real speakers. The Apple Music via Sonos Mac prototype has automated tests. Speaker playback and a complete test on the physical touchscreen are still pending. There is no public firmware yet."], ["Next release", "The verified bill of materials, build guide and setup instructions follow the complete reference test. The web flasher remains closed until approval."]] }
+    de: {
+      eyebrow: "Updates",
+      title: "Der fertige Stand.",
+      intro: "Aus der ersten Spotify-Steuerung ist ein Musikterminal für Spotify, Sonos und Apple Music über Sonos geworden.",
+      sections: [
+        ["Was dazugekommen ist","Neben Spotify Connect steuert Melody Sonos-Räume im Heimnetz und startet gespeicherte Apple-Music-Favoriten aus Sonos."]
+      ]
+    },
+    en: {
+      eyebrow: "Updates",
+      title: "The finished build.",
+      intro: "What started as a Spotify controller now handles Spotify, Sonos and Apple Music via Sonos.",
+      sections: [
+        ["What changed","Alongside Spotify Connect, Melody controls Sonos rooms on the home network and starts saved Apple Music favorites from Sonos."]
+      ]
+    }
   },
   {
     key: "help", slug: "hilfe",
-    de: { eyebrow: "Hilfe & Fehlerbehebung", title: "Hilfe folgt dem verifizierten Referenzaufbau.", intro: "Support ist nur für den persönlichen, identischen Selbstbau vorgesehen – nicht für abweichende Hardware oder kommerzielle Verteilung.", sections: [["Später hier", "Diagnose für Stromversorgung, Display, Touch, WLAN, Autorisierung und Wiedergabesteuerung."], ["Gute Fehlerberichte", "Geräteversion, genauer Schritt, sichtbare Fehlermeldung und bereits geprüfte Massnahmen helfen bei der Eingrenzung."], ["Aktueller Stand", "Da noch kein öffentlicher Build angeboten wird, existiert derzeit auch kein öffentlicher Endnutzer-Support."]] },
-    en: { eyebrow: "Help & troubleshooting", title: "Help follows the verified reference build.", intro: "Support is intended only for the personal, identical self-build—not for different hardware or commercial distribution.", sections: [["Coming later", "Diagnostics for power, display, touch, Wi-Fi, authorization and playback control."], ["Useful bug reports", "Device version, exact step, visible error and checks already performed help narrow down a problem."], ["Current status", "Because no public build is available yet, there is currently no public end-user support."]] }
+    de: {
+      eyebrow: "Hilfe",
+      title: "Wenn die Musik nicht startet.",
+      intro: "Diese drei Checks helfen, die Ursache einzugrenzen.",
+      sections: [
+        ["Der Raum fehlt","Prüfe die WLAN-Verbindung am Terminal und ob der Sonos-Raum in der Sonos-App erreichbar ist."],
+        ["Spotify reagiert nicht","Prüfe, welches Konto und welches Wiedergabegerät am Terminal ausgewählt sind."],
+        ["Apple-Music-Favoriten fehlen","Prüfe in Sonos, ob Apple Music verbunden ist und ob das Album oder die Playlist unter den Sonos-Favoriten erscheint."]
+      ]
+    },
+    en: {
+      eyebrow: "Help",
+      title: "When the music won’t start.",
+      intro: "Three quick checks can help narrow down the problem.",
+      sections: [
+        ["A room is missing","Check the terminal’s Wi-Fi connection and whether the room is available in the Sonos app."],
+        ["Spotify isn’t responding","Check which account and playback device are selected on the terminal."],
+        ["Apple Music favorites are missing","In Sonos, check that Apple Music is connected and the album or playlist appears in Sonos Favorites."]
+      ]
+    }
   },
   {
     key: "privacy", slug: "datenschutz",
-    de: { eyebrow: "Datenschutz", title: "So wenig Daten wie möglich.", intro: "Die Website arbeitet ohne Tracking, Werbung, externe Schriftarten oder unnötige Drittanbieterressourcen.", sections: [["Website", "Die Website setzt keine Analyse- oder Marketing-Cookies. Die gewählte Sprache bleibt ausschliesslich im URL-Parameter; technisch notwendige Serverprotokolle des Hosters können beim Abruf entstehen."], ["Musikkonten", "Zugangsdaten oder Tokens werden nicht auf dem Webserver gespeichert. Der spätere Autorisierungsablauf wird vor Veröffentlichung separat dokumentiert."], ["Künftiger Gerätebereich", "„My Melody“ soll nur die minimal notwendigen Konto- und Geräteinformationen speichern. Diese Funktion ist noch nicht verfügbar."]] },
-    en: { eyebrow: "Privacy", title: "As little data as possible.", intro: "The website uses no tracking, advertising, external fonts or unnecessary third-party resources.", sections: [["Website", "The site sets no analytics or marketing cookies. The selected language remains solely in the URL parameter; technically necessary hosting logs may be created when pages are requested."], ["Music accounts", "Credentials or tokens are not stored on the web server. The future authorization flow will be documented separately before release."], ["Future device area", "‘My Melody’ is intended to store only the minimum necessary account and device information. This feature is not available yet."]] }
+    de: {
+      eyebrow: "Datenschutz",
+      title: "Website und Musikkonten.",
+      intro: "Die Website nutzt keine Analyse- oder Marketing-Cookies. Die Sprache bleibt in der URL, und beim Abruf können technische Protokolle beim Hoster entstehen.",
+      sections: [
+        ["Musikkonten","Spotify wird im Browser autorisiert. Die Projektwebsite speichert keine Zugangsdaten oder Tokens für Musikkonten."]
+      ]
+    },
+    en: {
+      eyebrow: "Privacy",
+      title: "Website and music accounts.",
+      intro: "The website uses no analytics or marketing cookies. Language is stored in the URL, and the host may generate technical logs when you visit.",
+      sections: [
+        ["Music accounts","Spotify is authorized in a browser. The project website does not store music account credentials or tokens."]
+      ]
+    }
   },
   {
     key: "notices", slug: "hinweise",
-    de: { eyebrow: "Projekt- & Diensthinweise", title: "Unabhängig, persönlich und nichtkommerziell.", intro: "Marco’s Melody ist ein persönliches DIY-Projekt und kein Produkt eines Musik-, Geräte- oder Plattformanbieters.", sections: [["Keine Verbindung zu Diensten", "Marco’s Melody is an independent personal DIY project. It is not affiliated with or endorsed by Spotify, Sonos or other music services."], ["Kein Produktverkauf", "Es werden keine Geräte, Bausätze oder vorgeflashten Boards verkauft. Hilfe ist ausschliesslich für den persönlichen, identischen Selbstbau vorgesehen."], ["Eigene Konten", "Jeder Erbauer verwendet sein eigenes Musikkonto und seine eigene Client-ID. Das Projekt stellt keine gemeinsamen Zugangsdaten bereit und speichert keine Spotify-Zugangsdaten auf dem Webserver."], ["Private Firmware", "Der Firmwarequellcode bleibt privat. Eine spätere Firmware wird nur kontrolliert und erst nach der vollständigen Hardwareprüfung über den vorgesehenen Web-Flasher bereitgestellt."], ["Externe Dienste", "Verfügbarkeit, Funktionen, Kontomodelle und Bedingungen externer Anbieter liegen ausserhalb der Kontrolle dieses Projekts. Ein Connector kann geändert, deaktiviert, entfernt oder ersetzt werden."], ["Entwicklungsprojekt", "Beschreibungen geplanter Funktionen sind keine Zusicherung. Massgeblich ist der jeweils ausgewiesene Entwicklungs- und Verifikationsstand."]] },
-    en: { eyebrow: "Project & service notices", title: "Independent, personal and non-commercial.", intro: "Marco’s Melody is a personal DIY project, not a product from a music, device or platform provider.", sections: [["No service affiliation", "Marco’s Melody is an independent personal DIY project. It is not affiliated with or endorsed by Spotify, Sonos or other music services."], ["No product sales", "No devices, kits or pre-flashed boards are sold. Help is intended exclusively for the personal, identical self-build."], ["Personal accounts", "Every builder uses their own music account and client ID. The project provides no shared credentials and stores no Spotify credentials on the web server."], ["Private firmware", "The firmware source remains private. Future firmware will be provided in a controlled manner through the intended web flasher only after complete hardware verification."], ["External services", "The availability, features, account models and terms of external providers are outside this project’s control. A connector may be changed, disabled, removed or replaced."], ["Development project", "Descriptions of planned features are not promises. The stated development and verification status is authoritative."]] }
+    de: {
+      eyebrow: "Projekt- und Diensthinweise",
+      title: "Ein persönliches DIY-Projekt.",
+      intro: "Marco’s Melody ist ein privater, nichtkommerzieller Selbstbau. Geräte und Bausätze werden nicht verkauft.",
+      sections: [
+        ["Musikdienste","Melody ist unabhängig von Spotify, Sonos und Apple. Für die Wiedergabe gelten die Konten und Bedingungen der jeweiligen Dienste."]
+      ]
+    },
+    en: {
+      eyebrow: "Project and service notices",
+      title: "A personal DIY project.",
+      intro: "Marco’s Melody is a private, non-commercial build. Devices and kits are not sold.",
+      sections: [
+        ["Music services","Melody is independent of Spotify, Sonos and Apple. Playback uses your own accounts and is subject to each service’s terms."]
+      ]
+    }
   }
 ];
