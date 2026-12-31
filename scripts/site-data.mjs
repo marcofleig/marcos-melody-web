@@ -142,7 +142,7 @@ export const pages = [
     key: "updates", slug: "updates",
     de: {
       eyebrow: "Updates",
-      title: "Der fertige Stand.",
+      title: "Melody 1.0.0 ist fertig.",
       intro: "Aus der ersten Spotify-Steuerung ist ein Musikterminal für Spotify, Sonos und Apple Music über Sonos geworden.",
       sections: [
         ["Was dazugekommen ist","Neben Spotify Connect steuert Melody Sonos-Räume im Heimnetz und startet gespeicherte Apple-Music-Favoriten aus Sonos."]
@@ -150,7 +150,7 @@ export const pages = [
     },
     en: {
       eyebrow: "Updates",
-      title: "The finished build.",
+      title: "Melody 1.0.0 is ready.",
       intro: "What started as a Spotify controller now handles Spotify, Sonos and Apple Music via Sonos.",
       sections: [
         ["What changed","Alongside Spotify Connect, Melody controls Sonos rooms on the home network and starts saved Apple Music favorites from Sonos."]

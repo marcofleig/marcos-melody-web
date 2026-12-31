@@ -64,10 +64,10 @@ test("site has no externally hosted runtime assets or tracking hooks", () => {
   }
 });
 
-test("homepage presents phone-free use and the illustration in both languages", () => {
-  assert.match(renderPage("", "de"), /Konzeptdarstellung/);
+test("homepage presents phone-free use and the device photo in both languages", () => {
+  assert.match(renderPage("", "de"), /src="\/melody-1\.0\.0\.jpg".*alt="Das Melody-Terminal/);
   assert.match(renderPage("", "de"), /Handy in der Tasche/);
-  assert.match(renderPage("", "en"), /Concept illustration/);
+  assert.match(renderPage("", "en"), /src="\/melody-1\.0\.0\.jpg".*alt="The Melody terminal/);
   assert.match(renderPage("", "en"), /Phone in your pocket/);
 });
 

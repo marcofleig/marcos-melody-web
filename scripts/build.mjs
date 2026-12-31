@@ -82,12 +82,13 @@ ${meta}
 </html>`;
 }
 
-function deviceArtwork(locale) {
-  return `<div class="device-stage" aria-label="${locale === "de" ? "Konzeptdarstellung des Hochkant-Touchscreens" : "Concept illustration of the portrait touchscreen"}">
-    <p class="concept-label">${locale === "de" ? "Konzeptdarstellung" : "Concept illustration"}</p><div class="glow"></div>
-    <div class="device"><div class="device-screen"><div class="screen-top"><span>09:41</span><span>● ●</span></div><div class="album-art"><span class="wave one"></span><span class="wave two"></span><span class="wave three"></span></div><div class="track"><small>NOW PLAYING</small><strong>Morning Current</strong><span>Marco’s Home</span></div><div class="progress"><i></i></div><div class="controls" aria-hidden="true"><span>‹</span><b>▶</b><span>›</span></div></div></div>
-    <span class="annotation a1">Touch display<i></i></span><span class="annotation a2">ESP32-S3<i></i></span>
-  </div>`;
+function devicePhoto(locale) {
+  const alt = locale === "de"
+    ? "Das Melody-Terminal mit geöffnetem Wiedergabebildschirm in seinem schwarzen Gehäuse"
+    : "The Melody terminal showing its playback screen in its black enclosure";
+  return `<figure class="device-photo">
+    <img src="/melody-1.0.0.jpg" width="720" height="1280" alt="${alt}">
+  </figure>`;
 }
 
 function homeContent(locale) {
@@ -98,7 +99,7 @@ function homeContent(locale) {
 
   return `<section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow"><span></span> Personal Music Terminal</p>
+      <p class="eyebrow"><span></span> Personal Music Terminal · 1.0.0</p>
       <h1>${en ? "Music at home.<br><em>Phone in your pocket.</em>" : "Musik zuhause.<br><em>Handy in der Tasche.</em>"}</h1>
       <p class="lead">${en ? "Play Spotify, control your Sonos rooms and start Apple Music favorites from one dedicated touchscreen." : "Spotify hören, Sonos-Räume steuern und Apple-Music-Favoriten starten. Alles direkt an einem festen Touchscreen."}</p>
       <div class="actions">
@@ -106,7 +107,7 @@ function homeContent(locale) {
         <a class="button quiet" href="${hardwareHref}">${en ? "Explore the hardware" : "Hardware ansehen"}</a>
       </div>
     </div>
-    ${deviceArtwork(locale)}
+    ${devicePhoto(locale)}
   </section>
   <section class="principles" aria-labelledby="playback-title-${locale}">
     <div class="section-heading">
