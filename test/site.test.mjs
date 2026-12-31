@@ -52,11 +52,11 @@ test("how-it-works page explains the control path without claiming audio playbac
 
 test("development page distinguishes completed, simulated and pending work", () => {
   const german = renderPage("entwicklung", "de");
-  assert.match(german, /Die technische Projektbasis steht/);
+  assert.match(german, /Die Spotify-Steuerung steht/);
   assert.match(german, /status-done/);
   assert.match(german, /status-simulated/);
   assert.match(german, /status-pending/);
-  assert.match(german, /Projektfahrplan/);
+  assert.match(german, /Apple Music über Sonos/);
 });
 
 test("site has no externally hosted runtime assets or tracking hooks", () => {
@@ -73,14 +73,14 @@ test("site has no externally hosted runtime assets or tracking hooks", () => {
 
 test("homepage labels the device artwork and project maturity in both languages", () => {
   assert.match(renderPage("", "de"), /Konzeptdarstellung/);
-  assert.match(renderPage("", "de"), /Technische Basis steht/);
-  assert.match(renderPage("", "de"), /Die Software steht/);
+  assert.match(renderPage("", "de"), /Spotify-Steuerung umgesetzt/);
+  assert.match(renderPage("", "de"), /Was heute schon läuft/);
   assert.match(renderPage("", "de"), /Softwaregetestet/);
-  assert.match(renderPage("", "de"), /Nächster Meilenstein/);
+  assert.match(renderPage("", "de"), /Das Handy kann in der Tasche bleiben/);
   assert.match(renderPage("", "en"), /Concept illustration/);
-  assert.match(renderPage("", "en"), /Technical foundation in place/);
-  assert.match(renderPage("", "en"), /The software is ready/);
-  assert.match(renderPage("", "en"), /Next milestone/);
+  assert.match(renderPage("", "en"), /Spotify control implemented/);
+  assert.match(renderPage("", "en"), /What already works/);
+  assert.match(renderPage("", "en"), /Your phone can stay in your pocket/);
 });
 
 test("hardware page identifies the exact planned capacitive board without claiming verification", () => {
