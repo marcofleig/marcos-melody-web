@@ -1,7 +1,7 @@
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { navigation, pages } from "./site-data.mjs";
+import { discordInviteUrl, navigation, pages } from "./site-data.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const output = join(root, "dist");
@@ -108,7 +108,7 @@ function homeContent(locale) {
       </div>
       <div class="project-links">
         <a href="https://github.com/marcofleig/melody-public">${en ? "Project on GitHub" : "Projekt auf GitHub"}</a>
-        <a href="https://discord.gg/KZeYknvx">${en ? "Ask on Discord" : "Fragen auf Discord"}</a>
+        <a href="${discordInviteUrl}">${en ? "Ask on Discord" : "Fragen auf Discord"}</a>
       </div>
     </div>
     ${devicePhoto(locale)}

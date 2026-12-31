@@ -1,3 +1,6 @@
+const haloEnclosureUrl = "https://makerworld.com/de/models/2492192-halo-f1-your-f1-desktop-companion#profileId-2806113";
+export const discordInviteUrl = "https://discord.gg/UjgdPyudkA";
+
 export const navigation = [
   { key: "project", href: "/projektidee/", de: "Projektidee", en: "Project idea" },
   { key: "how", href: "/funktionsweise/", de: "Wiedergabe", en: "Playback" },
@@ -80,6 +83,7 @@ export const pages = [
       sections: [
         ["Display","Das IPS-Panel sitzt hochkant. Melody nutzt 272 × 480 Pixel, der Touchcontroller ist ein GT911."],
         ["Board","4 MB Flash, 8 MB PSRAM und WLAN sind auf dem Board integriert. Für die Versorgung nutzt es 5 V."],
+        ["Gehäuse aus dem 3D-Drucker","Mein Melody steckt im Halo-F1-Gehäuse von Fabio Rossato. Danke, Fabio, für das durchdachte Design! Die beiden Teile lassen sich einfach zusammenstecken. Du kannst auch ein anderes Gehäuse verwenden, wenn das JC4827W543 im Hochformat sicher sitzt und der USB-Anschluss zugänglich bleibt.", { label: "Halo F1 auf MakerWorld ansehen", url: haloEnclosureUrl }],
         ["Herstellerdaten","Das Datenblatt zeigt die Anschlüsse und die verfügbaren Touchvarianten.",{"label":"Datenblatt öffnen","url":"https://www.guition.com/icms/upload/fb081940d6fc11f09850077a33e1404f/FTPData/UEditor/file/2026121/1768961095791/JC4827W543%20Specifications-EN.pdf"}]
       ]
     },
@@ -90,6 +94,7 @@ export const pages = [
       sections: [
         ["Display","The IPS panel sits in portrait orientation. Melody uses 272 × 480 pixels with a GT911 touch controller."],
         ["Board","The board includes 4 MB of flash, 8 MB of PSRAM and Wi-Fi. It uses a 5 V supply."],
+        ["3D-printed enclosure","My Melody uses Fabio Rossato’s Halo F1 enclosure. Thanks, Fabio, for the thoughtful design! The two pieces snap together easily. You can use another enclosure as long as it holds the JC4827W543 securely in portrait orientation and leaves the USB port accessible.", { label: "View Halo F1 on MakerWorld", url: haloEnclosureUrl }],
         ["Manufacturer specifications","The datasheet lists the connectors and touch variants.",{"label":"Open the datasheet","url":"https://www.guition.com/icms/upload/fb081940d6fc11f09850077a33e1404f/FTPData/UEditor/file/2026121/1768961095791/JC4827W543%20Specifications-EN.pdf"}]
       ]
     }
@@ -167,7 +172,7 @@ export const pages = [
         ["Der Raum fehlt","Prüfe die WLAN-Verbindung am Terminal und ob der Sonos-Raum in der Sonos-App erreichbar ist."],
         ["Spotify reagiert nicht","Prüfe, welches Konto und welches Wiedergabegerät am Terminal ausgewählt sind."],
         ["Apple-Music-Favoriten fehlen","Prüfe in Sonos, ob Apple Music verbunden ist und ob das Album oder die Playlist unter den Sonos-Favoriten erscheint."],
-        ["Frag auf Discord", "Sag in #hallo kurz Hallo. Dort sind nur Textnachrichten erlaubt. Marco gibt dir danach die Rolle Mitglied für #fragen. #updates kannst du direkt lesen.", { label: "Melody-Discord beitreten", url: "https://discord.gg/KZeYknvx" }]
+        ["Frag auf Discord", "Sag in #hallo kurz Hallo. Dort sind nur Textnachrichten erlaubt. Marco gibt dir danach die Rolle Mitglied für #fragen. #updates kannst du direkt lesen.", { label: "Melody-Discord beitreten", url: discordInviteUrl }]
       ]
     },
     en: {
@@ -178,7 +183,7 @@ export const pages = [
         ["A room is missing","Check the terminal’s Wi-Fi connection and whether the room is available in the Sonos app."],
         ["Spotify isn’t responding","Check which account and playback device are selected on the terminal."],
         ["Apple Music favorites are missing","In Sonos, check that Apple Music is connected and the album or playlist appears in Sonos Favorites."],
-        ["Ask on Discord", "Say hello in #hallo, our text-only welcome channel. Marco then assigns the Mitglied (member) role so you can post in #fragen. You can read #updates from the start.", { label: "Join the Melody Discord", url: "https://discord.gg/KZeYknvx" }]
+        ["Ask on Discord", "Say hello in #hallo, our text-only welcome channel. Marco then assigns the Mitglied (member) role so you can post in #fragen. You can read #updates from the start.", { label: "Join the Melody Discord", url: discordInviteUrl }]
       ]
     }
   },
