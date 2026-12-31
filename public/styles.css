@@ -43,7 +43,7 @@ h1 { margin-bottom: 1.5rem; max-width: 760px; font-size: clamp(3.2rem, 6.4vw, 6.
 h1 em { color: var(--accent); font-style: normal; }
 .lead { max-width: 590px; color: #bdcac7; font-size: clamp(1.05rem, 1.8vw, 1.28rem); line-height: 1.65; }
 .actions { display: flex; gap: .8rem; flex-wrap: wrap; margin: 2.2rem 0; }
-.project-links { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; font-size: .88rem; }
+.project-links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.4rem; font-size: .88rem; }
 .project-links a { color: var(--accent); text-underline-offset: .22em; }
 .button { padding: .9rem 1.25rem; border: 1px solid var(--line); border-radius: 4px; text-decoration: none; font-weight: 750; font-size: .88rem; }
 .button.primary { color: #03110e; background: var(--accent); border-color: var(--accent); }

@@ -108,7 +108,8 @@ export const pages = [
       intro: "Ein Displayboard im Hochformat, eine 5-V-Versorgung und WLAN bilden das Terminal. Die Musik läuft über den gewählten Lautsprecher.",
       sections: [
         ["Board auswählen","Achte beim Guition JC4827W543 auf die kapazitive Touchvariante."],
-        ["Firmware","Die Website dokumentiert den Aufbau. Die Melody-Firmware ist privat und steht hier nicht als Download zur Verfügung."]
+        ["Firmware","Die Website dokumentiert den Aufbau. Die Melody-Firmware ist privat und steht hier nicht als Download zur Verfügung."],
+        ["Fragen zum Zusammenbau?", "Sag im Melody-Discord in #hallo kurz Hallo. Nach der Freigabe kannst du deine Frage in #fragen stellen.", [{ label: "Zum Melody-Discord", url: discordInviteUrl }]]
       ]
     },
     en: {
@@ -117,7 +118,8 @@ export const pages = [
       intro: "A portrait display board, a 5 V supply and Wi-Fi make up the terminal. Music plays through the selected speaker.",
       sections: [
         ["Choose the board","The build uses the capacitive version of the Guition JC4827W543. The model number alone does not identify the touch variant."],
-        ["Firmware","This site documents the build. Melody’s firmware is private and isn’t available to download here."]
+        ["Firmware","This site documents the build. Melody’s firmware is private and isn’t available to download here."],
+        ["Questions about the build?", "Say hello in #hallo on the Melody Discord. Once approved, you can ask your question in #fragen.", [{ label: "Join the Melody Discord", url: discordInviteUrl }]]
       ]
     }
   },

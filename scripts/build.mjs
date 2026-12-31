@@ -107,8 +107,8 @@ function homeContent(locale) {
         <a class="button quiet" href="${hardwareHref}">${en ? "Explore the hardware" : "Hardware ansehen"}</a>
       </div>
       <div class="project-links">
+        <a class="button quiet" href="${discordInviteUrl}">${en ? "Join the Melody Discord" : "Zum Melody-Discord"}</a>
         <a href="https://github.com/marcofleig/melody-public">${en ? "Project on GitHub" : "Projekt auf GitHub"}</a>
-        <a href="${discordInviteUrl}">${en ? "Ask on Discord" : "Fragen auf Discord"}</a>
       </div>
     </div>
     ${devicePhoto(locale)}
