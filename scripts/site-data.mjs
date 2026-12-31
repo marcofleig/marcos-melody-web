@@ -166,7 +166,8 @@ export const pages = [
       sections: [
         ["Der Raum fehlt","Prüfe die WLAN-Verbindung am Terminal und ob der Sonos-Raum in der Sonos-App erreichbar ist."],
         ["Spotify reagiert nicht","Prüfe, welches Konto und welches Wiedergabegerät am Terminal ausgewählt sind."],
-        ["Apple-Music-Favoriten fehlen","Prüfe in Sonos, ob Apple Music verbunden ist und ob das Album oder die Playlist unter den Sonos-Favoriten erscheint."]
+        ["Apple-Music-Favoriten fehlen","Prüfe in Sonos, ob Apple Music verbunden ist und ob das Album oder die Playlist unter den Sonos-Favoriten erscheint."],
+        ["Frag auf Discord", "Sag in #hallo kurz Hallo. Dort sind nur Textnachrichten erlaubt. Marco gibt dir danach die Rolle Mitglied für #fragen. #updates kannst du direkt lesen.", { label: "Melody-Discord beitreten", url: "https://discord.gg/KZeYknvx" }]
       ]
     },
     en: {
@@ -176,7 +177,8 @@ export const pages = [
       sections: [
         ["A room is missing","Check the terminal’s Wi-Fi connection and whether the room is available in the Sonos app."],
         ["Spotify isn’t responding","Check which account and playback device are selected on the terminal."],
-        ["Apple Music favorites are missing","In Sonos, check that Apple Music is connected and the album or playlist appears in Sonos Favorites."]
+        ["Apple Music favorites are missing","In Sonos, check that Apple Music is connected and the album or playlist appears in Sonos Favorites."],
+        ["Ask on Discord", "Say hello in #hallo, our text-only welcome channel. Marco then assigns the Mitglied (member) role so you can post in #fragen. You can read #updates from the start.", { label: "Join the Melody Discord", url: "https://discord.gg/KZeYknvx" }]
       ]
     }
   },
