@@ -138,7 +138,7 @@ const nextPages = {
 function detailContent(content, locale, key) {
   const en = locale === "en";
   const next = nextPages[key];
-  return `<section class="page-hero"><p class="eyebrow"><span></span> ${escapeHtml(content.eyebrow)}</p><h1>${escapeHtml(content.title)}</h1><p class="lead">${escapeHtml(content.intro)}</p></section><section class="content-grid">${content.sections.map(([heading, text, extra]) => `<article><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(text)}</p>${extra?.url ? `<a class="source-link" href="${escapeHtml(extra.url)}" rel="noopener noreferrer">${escapeHtml(extra.label)} <span aria-hidden="true">↗</span></a>` : ""}</article>`).join("")}</section><section class="next-link"><p>${en ? "Continue" : "Weiterlesen"}</p><a href="${languageHref(next.href, locale)}">${escapeHtml(next[locale])} <span aria-hidden="true">→</span></a></section>`;
+  return `<section class="page-hero"><p class="eyebrow"><span></span> ${escapeHtml(content.eyebrow)}</p><h1>${escapeHtml(content.title)}</h1><p class="lead">${escapeHtml(content.intro)}</p></section><section class="content-grid">${content.sections.map(([heading, text, links = []]) => `<article><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(text)}</p>${links.map(({ label, url }) => `<a class="source-link" href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(label)} <span aria-hidden="true">↗</span></a>`).join("")}</article>`).join("")}</section><section class="next-link"><p>${en ? "Continue" : "Weiterlesen"}</p><a href="${languageHref(next.href, locale)}">${escapeHtml(next[locale])} <span aria-hidden="true">→</span></a></section>`;
 }
 
 const phpConfig = `<?php

@@ -79,6 +79,10 @@ test("hardware page identifies the capacitive board and links the datasheet", ()
   assert.match(german, /Datenblatt öffnen/);
   assert.match(english, /capacitive-touch Guition JC4827W543/);
   assert.match(english, /Open the datasheet/);
+  for (const html of [german, english]) {
+    assert.match(html, /https:\/\/makerworld\.com\/[^"]+#profileId-2806113/);
+    assert.match(html, /href="https:\/\/halof1\.com\/suggestions"/);
+  }
 });
 
 test("generated files do not contain secrets or private keys", async () => {
