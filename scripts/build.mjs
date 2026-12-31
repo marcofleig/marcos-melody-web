@@ -105,6 +105,7 @@ function homeContent(locale) {
       <div class="actions">
         <a class="button primary" href="${playbackHref}">${en ? "See how it plays" : "So spielt Melody"} <span aria-hidden="true">→</span></a>
         <a class="button quiet" href="${hardwareHref}">${en ? "Explore the hardware" : "Hardware ansehen"}</a>
+        <a class="button quiet" href="https://github.com/marcofleig/melody-public">${en ? "Project on GitHub" : "Projekt auf GitHub"}</a>
       </div>
     </div>
     ${devicePhoto(locale)}
