@@ -103,7 +103,7 @@ function homeContent(locale) {
       <p class="eyebrow"><span></span> Personal Music Terminal · Stable ${stableVersion}</p>
       <h1>${en ? "Music at home.<br><em>Phone in your pocket.</em>" : "Musik zuhause.<br><em>Handy in der Tasche.</em>"}</h1>
       <p class="lead">${en ? "Play Spotify, control your Sonos rooms and start Apple Music favorites from one dedicated touchscreen." : "Spotify hören, Sonos-Räume steuern und Apple-Music-Favoriten starten. Alles direkt an einem festen Touchscreen."}</p>
-      <p class="lead"><strong>${en ? "Spotify playback on Melody requires Spotify Premium." : "Für Spotify auf Melody brauchst du Spotify Premium."}</strong></p>
+      <p class="lead"><strong>${en ? "Spotify playback on Melody requires Spotify Premium and a Spotify Connect device." : "Für Spotify auf Melody brauchst du Spotify Premium und ein Spotify-Connect-Gerät."}</strong></p>
       <div class="actions">
         <a class="button primary" href="${playbackHref}">${en ? "See how it plays" : "So spielt Melody"} <span aria-hidden="true">→</span></a>
         <a class="button quiet" href="${hardwareHref}">${en ? "Explore the hardware" : "Hardware ansehen"}</a>
@@ -121,7 +121,7 @@ function homeContent(locale) {
       <h2 id="playback-title-${locale}">${en ? "Your music, right where you listen." : "Deine Musik, dort wo du sie hörst."}</h2>
       <p>${en ? "Pick what plays and where. Melody is my personal DIY controller for the speakers I use at home." : "Wähle, was läuft und in welchem Raum. Melody ist mein persönlicher DIY-Controller für die Lautsprecher zuhause."}</p>
     </div>
-    <div class="card-grid">${sources.map(([title, description]) => `<article><h3>${escapeHtml(title)}</h3><p>${escapeHtml(description)}</p></article>`).join("")}</div>
+    <div class="card-grid">${sources.map(([title, description, links = []]) => `<article><h3>${escapeHtml(title)}</h3><p>${escapeHtml(description)}</p>${links.map(cardLink).join("")}</article>`).join("")}</div>
   </section>`;
 }
 
@@ -138,15 +138,17 @@ const nextPages = {
   notices: { href: "/projektidee/", de: "Zurück zur Projektidee", en: "Return to the project idea" }
 };
 
+function cardLink({ label, url, primary, sameTab }) {
+  const css = primary ? "button primary" : "source-link";
+  const newTab = primary && !sameTab ? ' target="_blank"' : "";
+  return `<a class="${css}" href="${escapeHtml(url)}"${newTab} rel="noopener noreferrer">${escapeHtml(label)} <span aria-hidden="true">↗</span></a>`;
+}
+
 function detailContent(content, locale, key) {
   const en = locale === "en";
   const next = nextPages[key];
   const cards = content.sections.map(([heading, text, links = [], id, code, steps]) => {
-    const actions = links.map(({ label, url, primary, sameTab }) => {
-      const css = primary ? "button primary" : "source-link";
-      const newTab = primary && !sameTab ? ' target="_blank"' : "";
-      return `<a class="${css}" href="${escapeHtml(url)}"${newTab} rel="noopener noreferrer">${escapeHtml(label)} <span aria-hidden="true">↗</span></a>`;
-    });
+    const actions = links.map(cardLink);
     const instructions = steps
       ? `<ol class="setup-steps">${steps.map(([step, value]) => `<li>${escapeHtml(step)}${value ? `<code>${escapeHtml(value)}</code>` : ""}</li>`).join("")}</ol>`
       : "";
