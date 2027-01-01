@@ -103,6 +103,7 @@ function homeContent(locale) {
       <p class="eyebrow"><span></span> Personal Music Terminal · 1.0.0</p>
       <h1>${en ? "Music at home.<br><em>Phone in your pocket.</em>" : "Musik zuhause.<br><em>Handy in der Tasche.</em>"}</h1>
       <p class="lead">${en ? "Play Spotify, control your Sonos rooms and start Apple Music favorites from one dedicated touchscreen." : "Spotify hören, Sonos-Räume steuern und Apple-Music-Favoriten starten. Alles direkt an einem festen Touchscreen."}</p>
+      <p class="lead"><strong>${en ? "Spotify playback on Melody requires Spotify Premium." : "Für Spotify auf Melody brauchst du Spotify Premium."}</strong></p>
       <div class="actions">
         <a class="button primary" href="${playbackHref}">${en ? "See how it plays" : "So spielt Melody"} <span aria-hidden="true">→</span></a>
         <a class="button quiet" href="${hardwareHref}">${en ? "Explore the hardware" : "Hardware ansehen"}</a>
