@@ -1,3 +1,5 @@
+const stableUrl = "https://updates.fleig.net/melody/stable/";
+const spotifyDashboard = "https://developer.spotify.com/dashboard";
 const haloEnclosureUrl = "https://makerworld.com/de/models/2492192-halo-f1-your-f1-desktop-companion#profileId-2806113";
 const haloSuggestionsUrl = "https://halof1.com/suggestions";
 export const discordInviteUrl = "https://discord.gg/UjgdPyudkA";
@@ -62,7 +64,7 @@ export const pages = [
       intro: "Spotify, Sonos und Apple Music über Sonos lassen sich im Alltag direkt am Touchscreen bedienen. Das Handy kann nach der Einrichtung in der Tasche bleiben.",
       sections: [
         ["Im Alltag","Musik starten und pausieren, Titel wechseln, Lautstärke regeln und einen Wiedergaberaum wählen."],
-        ["Öffentliche Projektseite","Hier findest du die Funktionsweise, die Hardware und den Ablauf der Einrichtung. Die Firmware gehört zum privaten Selbstbau."]
+        ["Öffentliche Projektseite","Hier findest du die Funktionsweise, die Hardware und den Ablauf der Einrichtung. Die Stable-Firmware ist öffentlich erhältlich."]
       ]
     },
     en: {
@@ -71,7 +73,7 @@ export const pages = [
       intro: "Spotify, Sonos and Apple Music via Sonos are ready to use from the touchscreen. Once setup is complete, your phone can stay in your pocket.",
       sections: [
         ["Everyday controls","Start and pause music, skip tracks, adjust the volume and pick a playback room."],
-        ["Public project site","Explore how Melody works, the hardware behind it and how setup works. The firmware is part of the private DIY build."]
+        ["Public project site","Explore how Melody works, the hardware behind it and how setup works. The Stable firmware is available to download."]
       ]
     }
   },
@@ -108,7 +110,7 @@ export const pages = [
       intro: "Ein Displayboard im Hochformat, eine 5-V-Versorgung und WLAN bilden das Terminal. Die Musik läuft über den gewählten Lautsprecher.",
       sections: [
         ["Board auswählen","Achte beim Guition JC4827W543 auf die kapazitive Touchvariante."],
-        ["Firmware","Die Website dokumentiert den Aufbau. Die Melody-Firmware ist privat und steht hier nicht als Download zur Verfügung."],
+        ["Firmware","Das Stable-Paket enthält die Firmware, die Installationsanleitung und die Werkzeuge für die USB-Einrichtung.", [{ label: "Stable-Downloads", url: stableUrl }]],
         ["Fragen zum Zusammenbau?", "Sag im Melody-Discord in #hallo kurz Hallo. Nach der Freigabe kannst du deine Frage in #fragen stellen.", [{ label: "Zum Melody-Discord", url: discordInviteUrl }]]
       ]
     },
@@ -118,7 +120,7 @@ export const pages = [
       intro: "A portrait display board, a 5 V supply and Wi-Fi make up the terminal. Music plays through the selected speaker.",
       sections: [
         ["Choose the board","The build uses the capacitive version of the Guition JC4827W543. The model number alone does not identify the touch variant."],
-        ["Firmware","This site documents the build. Melody’s firmware is private and isn’t available to download here."],
+        ["Firmware","The Stable bundle includes the firmware, installation instructions and USB setup tools.", [{ label: "Stable downloads", url: stableUrl }]],
         ["Questions about the build?", "Say hello in #hallo on the Melody Discord. Once approved, you can ask your question in #fragen.", [{ label: "Join the Melody Discord", url: discordInviteUrl }]]
       ]
     }
@@ -131,7 +133,7 @@ export const pages = [
       intro: "Richte WLAN und deine Musikquellen einmal ein. Danach läuft die Bedienung direkt am Melody-Display.",
       sections: [
         ["WLAN und Sonos","Verbinde Melody mit dem WLAN. Für die lokale Sonos-Steuerung müssen Melody und die Sonos-Geräte im selben Heimnetz erreichbar sein."],
-        ["Spotify","Autorisiere dein eigenes Spotify-Konto bei der Ersteinrichtung im Browser. Danach wählst du das Wiedergabegerät am Terminal."],
+        ["Spotify","Verbinde Melody per USB und öffne am Gerät «Spotify einrichten». Lade das Stable-Paket und entpacke es. Erstelle im Spotify Developer Dashboard mit deinem Premium-Konto eine Personal-App für die Web API. Als Redirect URI trägst du http://127.0.0.1:43827/callback ein. Starte dann im Paket die Spotify-Einrichtung für Windows oder macOS, füge die Client-ID deiner App ein und bestätige die Freigabe im Browser.", [{ label: "Stable-Paket herunterladen", url: stableUrl }, { label: "Spotify Developer Dashboard öffnen", url: spotifyDashboard }], "spotify"],
         ["Apple Music","Verbinde Apple Music mit Sonos. Speichere die gewünschten Alben oder Playlists in den Sonos-Favoriten. Danach kannst du sie in Melody anwählen."]
       ]
     },
@@ -141,7 +143,7 @@ export const pages = [
       intro: "Set up Wi-Fi and your music sources once. After that, use the Melody display for everyday control.",
       sections: [
         ["Wi-Fi and Sonos","Connect Melody to Wi-Fi. For local control, Melody and your Sonos devices need to be reachable on the same home network."],
-        ["Spotify","Authorize your own Spotify account in a browser during initial setup. Then choose the playback device on the terminal."],
+        ["Spotify","Connect Melody over USB and open Spotify setup on the device. Download and extract the Stable bundle. In the Spotify Developer Dashboard, use your Premium account to create a Personal app for the Web API. Set the redirect URI to http://127.0.0.1:43827/callback. Run the Spotify setup for Windows or macOS from the bundle, enter your app’s client ID and approve access in the browser.", [{ label: "Download the Stable bundle", url: stableUrl }, { label: "Open the Spotify Developer Dashboard", url: spotifyDashboard }], "spotify"],
         ["Apple Music","Connect Apple Music to Sonos and save the albums or playlists you want in Sonos Favorites. You can then select them in Melody."]
       ]
     }
@@ -150,18 +152,18 @@ export const pages = [
     key: "updates", slug: "updates",
     de: {
       eyebrow: "Updates",
-      title: "Melody 1.0.0 ist fertig.",
+      title: "Melody Stable herunterladen.",
       intro: "Aus der ersten Spotify-Steuerung ist ein Musikterminal für Spotify, Sonos und Apple Music über Sonos geworden.",
       sections: [
-        ["Was dazugekommen ist","Neben Spotify Connect steuert Melody Sonos-Räume im Heimnetz und startet gespeicherte Apple-Music-Favoriten aus Sonos."]
+        ["Firmware und Installation","Lade das aktuelle Stable-Paket für die Erstinstallation. Auf einem eingerichteten Melody findest du neue Versionen unter Setup → WLAN-Update.", [{ label: "Stable-Downloads", url: stableUrl }]]
       ]
     },
     en: {
       eyebrow: "Updates",
-      title: "Melody 1.0.0 is ready.",
+      title: "Download Melody Stable.",
       intro: "What started as a Spotify controller now handles Spotify, Sonos and Apple Music via Sonos.",
       sections: [
-        ["What changed","Alongside Spotify Connect, Melody controls Sonos rooms on the home network and starts saved Apple Music favorites from Sonos."]
+        ["Firmware and installation","Download the current Stable bundle for a first installation. On a configured Melody, use Setup → Wi-Fi update to find new firmware.", [{ label: "Stable downloads", url: stableUrl }]]
       ]
     }
   },

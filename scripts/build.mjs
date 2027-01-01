@@ -95,6 +95,7 @@ function homeContent(locale) {
   const en = locale === "en";
   const playbackHref = languageHref("/funktionsweise/", locale);
   const hardwareHref = languageHref("/hardware/", locale);
+  const setupHref = languageHref("/einrichtung/", locale);
   const sources = pages.find((page) => page.key === "how")[locale].sections;
 
   return `<section class="hero">
@@ -105,6 +106,7 @@ function homeContent(locale) {
       <div class="actions">
         <a class="button primary" href="${playbackHref}">${en ? "See how it plays" : "So spielt Melody"} <span aria-hidden="true">→</span></a>
         <a class="button quiet" href="${hardwareHref}">${en ? "Explore the hardware" : "Hardware ansehen"}</a>
+        <a class="button quiet" href="${setupHref}">${en ? "Set up Melody" : "Melody einrichten"}</a>
       </div>
       <div class="project-links">
         <a class="button quiet" href="${discordInviteUrl}">${en ? "Join the Melody Discord" : "Zum Melody-Discord"}</a>
@@ -138,7 +140,7 @@ const nextPages = {
 function detailContent(content, locale, key) {
   const en = locale === "en";
   const next = nextPages[key];
-  return `<section class="page-hero"><p class="eyebrow"><span></span> ${escapeHtml(content.eyebrow)}</p><h1>${escapeHtml(content.title)}</h1><p class="lead">${escapeHtml(content.intro)}</p></section><section class="content-grid">${content.sections.map(([heading, text, links = []]) => `<article><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(text)}</p>${links.map(({ label, url }) => `<a class="source-link" href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(label)} <span aria-hidden="true">↗</span></a>`).join("")}</article>`).join("")}</section><section class="next-link"><p>${en ? "Continue" : "Weiterlesen"}</p><a href="${languageHref(next.href, locale)}">${escapeHtml(next[locale])} <span aria-hidden="true">→</span></a></section>`;
+  return `<section class="page-hero"><p class="eyebrow"><span></span> ${escapeHtml(content.eyebrow)}</p><h1>${escapeHtml(content.title)}</h1><p class="lead">${escapeHtml(content.intro)}</p></section><section class="content-grid">${content.sections.map(([heading, text, links = [], id]) => `<article${id ? ` id="${escapeHtml(id)}"` : ""}><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(text)}</p>${links.map(({ label, url }) => `<a class="source-link" href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(label)} <span aria-hidden="true">↗</span></a>`).join("")}</article>`).join("")}</section><section class="next-link"><p>${en ? "Continue" : "Weiterlesen"}</p><a href="${languageHref(next.href, locale)}">${escapeHtml(next[locale])} <span aria-hidden="true">→</span></a></section>`;
 }
 
 const phpConfig = `<?php
