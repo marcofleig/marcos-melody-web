@@ -14,7 +14,7 @@ const spotifyDeviceLinks = {
   de: { label: "Gerät bei Spotify Connect nachschlagen", url: spotifyDeviceUrl },
   en: { label: "Find your device on Spotify Connect", url: spotifyDeviceUrl }
 };
-export const stableVersion = "1.1.0";
+export const stableVersion = "1.1.2";
 const stableUrl = "https://updates.fleig.net/melody/stable/";
 const flashUrl = `${stableUrl}flash/`;
 const spotifyDashboard = "https://developer.spotify.com/dashboard";
@@ -58,9 +58,9 @@ export const pages = [
     de: {
       eyebrow: "So funktioniert Melody",
       title: "Am Touchscreen tippen. Im Raum hören.",
-      intro: "Wähle die Musikquelle in den Einstellungen. Auf dem Hauptbildschirm findest du die Musiksuche, die Gerätewahl und die Wiedergabesteuerung.",
+      intro: "Tippe oben rechts auf das Quellenlogo, um zwischen Spotify, Sonos und Apple Music zu wechseln. Auf dem Hauptbildschirm findest du Musik, Gerätewahl und Wiedergabesteuerung.",
       sections: [
-        ["Spotify", `Suche nach Titeln, Alben, Künstlern, Playlists und Podcasts. ${spotifyPlaybackRequirements.de}`, [spotifyDeviceLinks.de]],
+        ["Spotify", `Suche nach Titeln, Alben, Künstlern, Playlists und Podcasts. Tippe auf einen Künstler, um seine Alben zu sehen. ${spotifyPlaybackRequirements.de}`, [spotifyDeviceLinks.de]],
         ["Sonos im Heimnetz","Wähle unter «Gerät» einen Sonos-Lautsprecher oder eine Gruppe. Melody zeigt den laufenden Titel und steuert Wiedergabe und Lautstärke."],
         ["Apple Music über Sonos","Für Apple Music brauchst du ein Sonos-System. Spiele Apple-Music-Alben und Playlists aus deinen Sonos-Favoriten auf einem Sonos-Lautsprecher oder einer Gruppe ab. HomePod und AirPlay-Ausgabe werden derzeit von Melody nicht unterstützt."]
       ]
@@ -68,9 +68,9 @@ export const pages = [
     en: {
       eyebrow: "How it works",
       title: "Tap the screen. Hear it in the room.",
-      intro: "Choose your music source in Settings. The main screen gives you music search, device selection and playback controls.",
+      intro: "Tap the source logo at the top right to switch between Spotify, Sonos and Apple Music. Use the main screen to choose music and devices and control playback.",
       sections: [
-        ["Spotify", `Search for tracks, albums, artists, playlists and podcasts. ${spotifyPlaybackRequirements.en}`, [spotifyDeviceLinks.en]],
+        ["Spotify", `Search for tracks, albums, artists, playlists and podcasts. Tap an artist to see their albums. ${spotifyPlaybackRequirements.en}`, [spotifyDeviceLinks.en]],
         ["Sonos on your network","Open Device and choose a Sonos speaker or group. Melody shows the current track and controls playback and volume."],
         ["Apple Music via Sonos","Apple Music requires a Sonos system. Play Apple Music albums and playlists from Sonos Favorites on a Sonos speaker or group. Melody currently has no direct HomePod or AirPlay output."]
       ]
@@ -105,7 +105,7 @@ export const pages = [
       intro: "Die Basis ist das Guition JC4827W543 mit ESP32-S3-N4R8 und kapazitivem Touch.",
       sections: [
         ["Display","Das IPS-Panel sitzt hochkant. Melody nutzt 272 × 480 Pixel, der Touchcontroller ist ein GT911."],
-        ["Board","4 MB Flash, 8 MB PSRAM und WLAN sind auf dem Board integriert. Für die Versorgung nutzt es 5 V."],
+        ["Board","Das Guition JC4827W543 mit ESP32-S3-N4R8 hat 4 MB Flash, 8 MB PSRAM und WLAN. Es wird mit 5 V versorgt."],
         ["Gehäuse aus dem 3D-Drucker","Mein Melody steckt im Halo-F1-Gehäuse von Fabio Rossato. Danke, Fabio, für das durchdachte Design! Die beiden Teile lassen sich einfach zusammenstecken. Du kannst auch ein anderes Gehäuse verwenden, wenn das JC4827W543 im Hochformat sicher sitzt und der USB-Anschluss zugänglich bleibt.", [{ label: "Halo F1 auf MakerWorld ansehen", url: haloEnclosureUrl }, { label: "Ideen und Vorschläge für Halo F1", url: haloSuggestionsUrl }]],
         ["Herstellerdaten","Das Datenblatt zeigt die Anschlüsse und die verfügbaren Touchvarianten.", [{"label":"Datenblatt öffnen","url":"https://www.guition.com/icms/upload/fb081940d6fc11f09850077a33e1404f/FTPData/UEditor/file/2026121/1768961095791/JC4827W543%20Specifications-EN.pdf"}]]
       ]
@@ -116,7 +116,7 @@ export const pages = [
       intro: "Melody is based on the capacitive-touch Guition JC4827W543 with an ESP32-S3-N4R8.",
       sections: [
         ["Display","The IPS panel sits in portrait orientation. Melody uses 272 × 480 pixels with a GT911 touch controller."],
-        ["Board","The board includes 4 MB of flash, 8 MB of PSRAM and Wi-Fi. It uses a 5 V supply."],
+        ["Board","The Guition JC4827W543 with ESP32-S3-N4R8 has 4 MB of flash, 8 MB of PSRAM and built-in Wi-Fi. It uses a 5 V supply."],
         ["3D-printed enclosure","My Melody uses Fabio Rossato’s Halo F1 enclosure. Thanks, Fabio, for the thoughtful design! The two pieces snap together easily. You can use another enclosure as long as it holds the JC4827W543 securely in portrait orientation and leaves the USB port accessible.", [{ label: "View Halo F1 on MakerWorld", url: haloEnclosureUrl }, { label: "Halo F1 ideas and suggestions", url: haloSuggestionsUrl }]],
         ["Manufacturer specifications","The datasheet lists the connectors and touch variants.", [{"label":"Open the datasheet","url":"https://www.guition.com/icms/upload/fb081940d6fc11f09850077a33e1404f/FTPData/UEditor/file/2026121/1768961095791/JC4827W543%20Specifications-EN.pdf"}]]
       ]
@@ -153,7 +153,7 @@ export const pages = [
       intro: "Installiere Melody zuerst per USB auf dem Displayboard. Richte danach Bildschirm, WLAN und deine Musikquellen ein.",
       sections: [
         ["1. Stable auf dem ESP32-S3 installieren","Schliesse das kapazitive Guition JC4827W543 per USB-Datenkabel an. Öffne den Flasher in Chrome oder Edge, klicke «Melody installieren» und wähle den USB-Port des Boards. Nach der Installation startet Melody neu. Für die manuelle Installation am Mac gibt es das ZIP-Paket mit den Terminal-Befehlen unten.", [{ label: "Melody im Browser installieren", url: flashUrl }, { label: "Stable-USB-Paket für die manuelle Installation", url: stableUrl }], "installieren", flashCommands],
-        ["2. Bildschirm und WLAN","Steht das Bild auf dem Kopf, tippe in die Mitte, um es zu drehen. Tippe ausserhalb der Mitte, um die Touch-Kalibrierung zu starten, und folge den drei Punkten. Wähle danach dein WLAN. Für Sonos verbindest du Melody und die Lautsprecher mit demselben Heimnetz."],
+        ["2. Bildschirm und WLAN","Tippe bei Bedarf auf «Bild drehen». Steht das Bild richtig, tippe auf «Bildschirm OK» und danach nacheinander auf die drei Kalibrierpunkte. Wähle dein WLAN und danach Sonos, Apple Music oder Spotify als Quelle. Für Sonos müssen Melody und die Lautsprecher im selben Heimnetz sein."],
         ["3. Spotify verbinden", `${spotifyPlaybackRequirements.de} Für die Einrichtung brauchst du eine eigene Personal-App im Spotify Developer Dashboard.`, [
           { label: "Spotify Developer Dashboard öffnen", url: spotifyDashboard, primary: true },
           { label: "Spotify im Browser verbinden", url: browserSpotify, primary: true, sameTab: true },
@@ -165,7 +165,7 @@ export const pages = [
           ["Lass Melody per USB angeschlossen und öffne am Display «Spotify einrichten». Öffne unten «Spotify im Browser verbinden» in Chrome oder Edge, füge die Client ID ein und bestätige die Freigabe bei Spotify. Klicke danach auf «Mit Melody verbinden» und wähle den USB-Port des Geräts. Melody startet neu."]
         ]],
         ["4. Musik abspielen","Wähle auf dem Hauptbildschirm unter «Gerät» den Lautsprecher. Unter «Musik» suchst du nach einem Titel oder wählst eine Playlist."],
-        ["Apple Music über Sonos","Du brauchst ein Apple-Music-Abo und ein Sonos-System im selben Heimnetz. Verbinde Apple Music in der Sonos-App und speichere Alben oder Playlists unter Sonos-Favoriten. Wähle auf Melody Apple Music als Quelle und spiele die Favoriten auf deinem Sonos-Gerät ab."]
+        ["Apple Music über Sonos","Du brauchst ein Apple-Music-Abo und ein Sonos-System im selben Heimnetz. Verbinde Apple Music in der Sonos-App. Wähle auf Melody Apple Music und gib einmalig das Land deines Apple-Kontos ein, etwa CH, DE oder US. Unter «Musik» findest du die Suche und deine Apple-Music-Inhalte aus den Sonos-Favoriten."]
       ]
     },
     en: {
@@ -174,7 +174,7 @@ export const pages = [
       intro: "Install Melody on the display board over USB first. Then set up the screen, Wi-Fi and your music sources.",
       sections: [
         ["1. Install Stable on the ESP32-S3","Connect the capacitive-touch Guition JC4827W543 using a USB data cable. Open the installer in Chrome or Edge, click “Install Melody” and select the board’s USB port. Melody restarts when installation finishes. For manual installation on a Mac, use the ZIP package and the Terminal commands below.", [{ label: "Install Melody in your browser", url: `${flashUrl}?lang=en` }, { label: "Stable USB package for manual installation", url: stableUrl }], "installieren", flashCommands],
-        ["2. Screen and Wi-Fi","If the display is upside down, tap the center to rotate it. Tap outside the center to start touch calibration and follow the three targets. Then select your Wi-Fi. To use Sonos, connect Melody and the speakers to the same home network."],
+        ["2. Screen and Wi-Fi","Tap “Bild drehen” (Rotate screen) if needed. When the display is upright, tap “Bildschirm OK” (Screen OK), then tap the three calibration targets in order. Select your Wi-Fi and choose Sonos, Apple Music or Spotify as the source. Melody and your Sonos speakers need to be on the same home network."],
         ["3. Connect Spotify", `${spotifyPlaybackRequirements.en} For setup, you need your own Personal app in the Spotify Developer Dashboard.`, [
           { label: "Open the Spotify Developer Dashboard", url: spotifyDashboard, primary: true },
           { label: "Connect Spotify in your browser", url: `${browserSpotify}?lang=en`, primary: true, sameTab: true },
@@ -186,7 +186,7 @@ export const pages = [
           ["Keep Melody connected over USB and open Spotify setup on the display. In Chrome or Edge, open “Connect Spotify in your browser” below, paste the Client ID and authorize with Spotify. Then click “Connect to Melody” and choose its USB port. Melody restarts."]
         ]],
         ["4. Play music","On the main screen, open Device and choose a speaker. Open Music to search for a track or choose a playlist."],
-        ["Apple Music via Sonos","You need an Apple Music subscription and a Sonos system on the same home network. Connect Apple Music in the Sonos app and save albums or playlists to Sonos Favorites. Select Apple Music as the source in Melody and play the favorites on your Sonos device."]
+        ["Apple Music via Sonos","You need an Apple Music subscription and a Sonos system on the same home network. Connect Apple Music in the Sonos app. Select Apple Music in Melody and enter your Apple Account country code once, such as CH, DE or US. Open Music to search the catalog or find your Apple Music items from Sonos Favorites."]
       ]
     }
   },
