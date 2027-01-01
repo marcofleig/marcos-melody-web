@@ -149,8 +149,8 @@ export const pages = [
           { label: "Spotify-Einrichtung für macOS laden", url: spotifyMacDownload },
           { label: "Premium-Voraussetzung bei Spotify", url: spotifyPremiumUrl }
         ], "spotify", null, [
-          ["Melde dich mit deinem eigenen Premium-Konto an. Klicke auf «Create app», gib der App einen Namen und wähle «Web API». Hinterlege als Redirect URI genau diese Adresse.", spotifyRedirect],
-          ["Speichere die App und kopiere die Client-ID aus ihren Einstellungen."],
+          ["Melde dich mit deinem Premium-Konto an. Wenn du bereits eine Melody-App hast, öffne sie unter «Your apps». Ansonsten klicke auf «Create app», gib einen App-Namen und eine Beschreibung ein und wähle «Web API». Hinterlege in der App als Redirect URI genau diese Adresse.", spotifyRedirect],
+          ["Speichere die Einstellungen und kopiere die Client ID aus der App-Übersicht unter «Basic Information»."],
           ["Lade unten die Spotify-Einrichtung für macOS herunter. Entpacke das ZIP und öffne Spotify-Einrichtung.command. Gib die Client-ID ein und bestätige die Freigabe bei Spotify."]
         ]],
         ["Apple Music","Verbinde Apple Music mit Sonos. Speichere die gewünschten Alben oder Playlists in den Sonos-Favoriten. Danach kannst du sie in Melody anwählen."]
@@ -168,8 +168,8 @@ export const pages = [
           { label: "Download Spotify setup for macOS", url: spotifyMacDownload },
           { label: "Spotify’s Premium requirement", url: spotifyPremiumUrl }
         ], "spotify", null, [
-          ["Sign in with your own Premium account. Click “Create app”, name your app and select “Web API”. Use this exact redirect URI.", spotifyRedirect],
-          ["Save the app and copy its client ID from the app settings."],
+          ["Sign in with your Premium account. If you already have a Melody app, open it under “Your apps”. Otherwise, click “Create app”, enter an app name and description, and select “Web API”. Set the app’s redirect URI to this exact address.", spotifyRedirect],
+          ["Save the settings and copy the Client ID from the app overview under “Basic Information”."],
           ["Download Spotify setup for macOS below. Extract the ZIP and open Spotify-Einrichtung.command. Enter the client ID and approve access at Spotify."]
         ]],
         ["Apple Music","Connect Apple Music to Sonos and save the albums or playlists you want in Sonos Favorites. You can then select them in Melody."]
