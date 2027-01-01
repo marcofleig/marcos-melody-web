@@ -4,7 +4,7 @@ Website für **Marco’s Melody – Personal Music Terminal**. Das Projekt ist v
 
 ## Status
 
-Zweisprachige Projektwebsite zum fertigen persönlichen Musikterminal. Sie dokumentiert die Bedienung von Spotify, Sonos und Apple Music über Sonos, die Hardware und die Ersteinrichtung. Die Firmware wird separat privat verwaltet.
+Zweisprachige Projektwebsite zum fertigen persönlichen Musikterminal. Sie dokumentiert die Bedienung von Spotify, Sonos und Apple Music über Sonos, die Hardware und die Ersteinrichtung. Die öffentliche Stable-Firmware und der Browser-Flasher werden separat auf updates.fleig.net bereitgestellt. Der Firmware-Quelltext liegt in einem privaten Repository.
 
 ## Technischer Ansatz
 
@@ -52,7 +52,7 @@ Der Build liegt in `dist/`. `npm test` erzeugt ihn erneut und prüft beide Sprac
 - Datenschutz
 - Projekt- und Diensthinweise
 
-Geplante spätere Funktionen wie Web-Flasher, „My Melody“, Geräteaktivierung, Firmwareupdates und Statusseite gehören nicht zur aktuellen Version.
+Die Einrichtung verlinkt auf den Browser-Flasher und enthält die Spotify-Freigabe per Web Serial. Firmwareupdates werden auf dem Gerät über den öffentlichen Stable-Kanal abgerufen.
 
 ## CI
 

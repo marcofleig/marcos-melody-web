@@ -1,7 +1,7 @@
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { discordInviteUrl, navigation, pages } from "./site-data.mjs";
+import { discordInviteUrl, navigation, pages, stableVersion } from "./site-data.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const output = join(root, "dist");
@@ -100,7 +100,7 @@ function homeContent(locale) {
 
   return `<section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow"><span></span> Personal Music Terminal · 1.0.0</p>
+      <p class="eyebrow"><span></span> Personal Music Terminal · Stable ${stableVersion}</p>
       <h1>${en ? "Music at home.<br><em>Phone in your pocket.</em>" : "Musik zuhause.<br><em>Handy in der Tasche.</em>"}</h1>
       <p class="lead">${en ? "Play Spotify, control your Sonos rooms and start Apple Music favorites from one dedicated touchscreen." : "Spotify hören, Sonos-Räume steuern und Apple-Music-Favoriten starten. Alles direkt an einem festen Touchscreen."}</p>
       <p class="lead"><strong>${en ? "Spotify playback on Melody requires Spotify Premium." : "Für Spotify auf Melody brauchst du Spotify Premium."}</strong></p>
@@ -111,7 +111,7 @@ function homeContent(locale) {
       </div>
       <div class="project-links">
         <a class="button quiet" href="${discordInviteUrl}">${en ? "Join the Melody Discord" : "Zum Melody-Discord"}</a>
-        <a href="https://github.com/marcofleig/melody-public">${en ? "Project on GitHub" : "Projekt auf GitHub"}</a>
+        <a class="button quiet" href="https://github.com/marcofleig/melody-public">${en ? "Project on GitHub" : "Projekt auf GitHub"}</a>
       </div>
     </div>
     ${devicePhoto(locale)}
