@@ -5,7 +5,7 @@ const flashCommands = [
   "python flash-device.py ."
 ].join("\n");
 const spotifyPremiumUrl = "https://developer.spotify.com/personal/documentation/web-api/reference/start-a-users-playback";
-export const stableVersion = "1.0.20";
+export const stableVersion = "1.1.0";
 const stableUrl = "https://updates.fleig.net/melody/stable/";
 const flashUrl = `${stableUrl}flash/`;
 const spotifyDashboard = "https://developer.spotify.com/dashboard";
@@ -186,7 +186,7 @@ export const pages = [
       title: `Melody Stable ${stableVersion}`,
       intro: "Die öffentliche Firmware für das kapazitive Guition JC4827W543. Die Spotify-Einrichtung läuft in Chrome oder Edge über die Melody-Website.",
       sections: [
-        ["Firmware und Installation","Für ein neues Board nutze den Browser-Flasher oder das USB-Paket. Auf einem eingerichteten Melody findest du neue Versionen unter Setup → WLAN-Update.", [{ label: "Stable-Downloads", url: stableUrl }]]
+        ["Firmware und Installation","Für ein neues Board nutze den Browser-Flasher oder das USB-Paket. Auf einem eingerichteten Melody findest du neue Versionen unter Setup → WLAN-Update. Oben rechts steht der Update-Kanal.", [{ label: "Stable-Downloads", url: stableUrl }]]
       ]
     },
     en: {
@@ -194,7 +194,7 @@ export const pages = [
       title: `Melody Stable ${stableVersion}`,
       intro: "The public firmware for the capacitive Guition JC4827W543. Spotify setup runs on the Melody website in Chrome or Edge.",
       sections: [
-        ["Firmware and installation","For a new board, use the browser flasher or USB package. On a configured Melody, use Setup → Wi-Fi update to find new firmware.", [{ label: "Stable downloads", url: stableUrl }]]
+        ["Firmware and installation","For a new board, use the browser flasher or USB package. On a configured Melody, use Setup → Wi-Fi update to find new firmware. The update channel is shown in the top right.", [{ label: "Stable downloads", url: stableUrl }]]
       ]
     }
   },
