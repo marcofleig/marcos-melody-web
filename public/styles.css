@@ -76,7 +76,20 @@ h1 em { color: var(--accent); font-style: normal; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-.content-grid article#installieren { grid-column: 1 / -1; }
+main .setup-grid { grid-template-columns: minmax(0, 1fr); }
+.setup-grid article {
+  border-left: 1px solid var(--line);
+  scroll-margin-top: 1.2rem;
+}
+.setup-grid article:target { border: 1px solid var(--accent); }
+main:has(.setup-grid #spotify:target) .page-hero,
+.setup-grid:has(#spotify:target) article:not(#spotify) { display: none; }
+.setup-grid #spotify:target { margin-top: 1.2rem; }
+.setup-grid .setup-overview { display: none; }
+.setup-grid #spotify:target .setup-overview { display: block; margin-top: 1.5rem; }
+.setup-steps { max-width: 65ch; padding-left: 1.5rem; color: var(--muted); line-height: 1.65; }
+.setup-steps li + li { margin-top: .6rem; }
+.setup-steps code { display: block; overflow-wrap: anywhere; color: var(--text); }
 .content-grid pre {
   overflow-x: auto;
   padding: .9rem 1rem;

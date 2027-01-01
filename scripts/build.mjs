@@ -141,7 +141,22 @@ const nextPages = {
 function detailContent(content, locale, key) {
   const en = locale === "en";
   const next = nextPages[key];
-  return `<section class="page-hero"><p class="eyebrow"><span></span> ${escapeHtml(content.eyebrow)}</p><h1>${escapeHtml(content.title)}</h1><p class="lead">${escapeHtml(content.intro)}</p></section><section class="content-grid">${content.sections.map(([heading, text, links = [], id, code]) => `<article${id ? ` id="${escapeHtml(id)}"` : ""}><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(text)}</p>${links.map(({ label, url }) => `<a class="source-link" href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(label)} <span aria-hidden="true">↗</span></a>`).join("")}${code ? `<pre><code>${escapeHtml(code)}</code></pre>` : ""}</article>`).join("")}</section><section class="next-link"><p>${en ? "Continue" : "Weiterlesen"}</p><a href="${languageHref(next.href, locale)}">${escapeHtml(next[locale])} <span aria-hidden="true">→</span></a></section>`;
+  const cards = content.sections.map(([heading, text, links = [], id, code, steps]) => {
+    const actions = links.map(({ label, url, primary }) => {
+      const css = primary ? "button primary" : "source-link";
+      const newTab = primary ? ' target="_blank"' : "";
+      return `<a class="${css}" href="${escapeHtml(url)}"${newTab} rel="noopener noreferrer">${escapeHtml(label)} <span aria-hidden="true">↗</span></a>`;
+    });
+    const instructions = steps
+      ? `<ol class="setup-steps">${steps.map(([step, value]) => `<li>${escapeHtml(step)}${value ? `<code>${escapeHtml(value)}</code>` : ""}</li>`).join("")}</ol>`
+      : "";
+    const overview = id === "spotify"
+      ? `<a class="source-link setup-overview" href="${languageHref("/einrichtung/", locale)}">${en ? "All setup steps" : "Alle Einrichtungsschritte"}</a>`
+      : "";
+    const primary = steps ? actions.shift() : "";
+    return `<article${id ? ` id="${escapeHtml(id)}"` : ""}><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(text)}</p>${primary}${instructions}${actions.join("")}${code ? `<pre><code>${escapeHtml(code)}</code></pre>` : ""}${overview}</article>`;
+  }).join("");
+  return `<section class="page-hero"><p class="eyebrow"><span></span> ${escapeHtml(content.eyebrow)}</p><h1>${escapeHtml(content.title)}</h1><p class="lead">${escapeHtml(content.intro)}</p></section><section class="content-grid${key === "setup" ? " setup-grid" : ""}">${cards}</section><section class="next-link"><p>${en ? "Continue" : "Weiterlesen"}</p><a href="${languageHref(next.href, locale)}">${escapeHtml(next[locale])} <span aria-hidden="true">→</span></a></section>`;
 }
 
 const phpConfig = `<?php

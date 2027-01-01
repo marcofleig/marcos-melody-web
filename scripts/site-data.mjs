@@ -8,6 +8,8 @@ const spotifyPremiumUrl = "https://developer.spotify.com/personal/documentation/
 const stableUrl = "https://updates.fleig.net/melody/stable/";
 const flashUrl = `${stableUrl}flash/`;
 const spotifyDashboard = "https://developer.spotify.com/dashboard";
+const spotifyMacDownload = `${stableUrl}melody-spotify-macos.zip`;
+const spotifyRedirect = "http://127.0.0.1:43827/callback";
 const haloEnclosureUrl = "https://makerworld.com/de/models/2492192-halo-f1-your-f1-desktop-companion#profileId-2806113";
 const haloSuggestionsUrl = "https://halof1.com/suggestions";
 export const discordInviteUrl = "https://discord.gg/UjgdPyudkA";
@@ -142,7 +144,15 @@ export const pages = [
       sections: [
         ["1. Stable auf dem ESP32-S3 installieren","Verbinde das kapazitive Guition JC4827W543 per USB-Datenkabel mit deinem PC oder Mac. Öffne den Browser-Flasher in Chrome oder Edge und wähle den USB-Port deines Boards. Für die manuelle Installation am Mac entpackst du das Stable-USB-Paket und führst die Befehle im Ordner melody-release mit Python 3 aus. Spätere Versionen findest du am Gerät unter Setup → WLAN-Update.", [{ label: "Melody im Browser installieren", url: flashUrl }, { label: "Stable-USB-Paket für die manuelle Installation", url: stableUrl }], "installieren", flashCommands],
         ["2. Bildschirm, WLAN und Sonos","Nach dem Neustart richtest du das Bild aus und tippst auf die drei angezeigten Punkte. Wähle danach dein WLAN. Für die lokale Sonos-Steuerung müssen Melody und Sonos im selben Heimnetz erreichbar sein."],
-        ["3. Spotify","Für die Wiedergabesteuerung über die Spotify Web API ist Spotify Premium erforderlich. Öffne am Gerät «Spotify einrichten». Erstelle im Spotify Developer Dashboard mit deinem Premium-Konto eine Personal-App für die Web API. Als Redirect URI trägst du http://127.0.0.1:43827/callback ein. Öffne unter macOS Spotify-Einrichtung.command aus dem Paket, füge die Client-ID deiner App ein und bestätige die Freigabe im Browser.", [{ label: "Spotify Developer Dashboard öffnen", url: spotifyDashboard }, { label: "Premium-Voraussetzung bei Spotify", url: spotifyPremiumUrl }], "spotify"],
+        ["3. Spotify verbinden", "Für Spotify auf Melody brauchst du Spotify Premium.", [
+          { label: "Spotify Developer Dashboard öffnen", url: spotifyDashboard, primary: true },
+          { label: "Spotify-Einrichtung für macOS laden", url: spotifyMacDownload },
+          { label: "Premium-Voraussetzung bei Spotify", url: spotifyPremiumUrl }
+        ], "spotify", null, [
+          ["Melde dich mit deinem eigenen Premium-Konto an. Klicke auf «Create app», gib der App einen Namen und wähle «Web API». Hinterlege als Redirect URI genau diese Adresse.", spotifyRedirect],
+          ["Speichere die App und kopiere die Client-ID aus ihren Einstellungen."],
+          ["Lade unten die Spotify-Einrichtung für macOS herunter. Entpacke das ZIP und öffne Spotify-Einrichtung.command. Gib die Client-ID ein und bestätige die Freigabe bei Spotify."]
+        ]],
         ["Apple Music","Verbinde Apple Music mit Sonos. Speichere die gewünschten Alben oder Playlists in den Sonos-Favoriten. Danach kannst du sie in Melody anwählen."]
       ]
     },
@@ -153,7 +163,15 @@ export const pages = [
       sections: [
         ["1. Install Stable on the ESP32-S3","Connect the capacitive-touch Guition JC4827W543 to your PC or Mac with a USB data cable. Open the web installer in Chrome or Edge and select your board’s USB port. To install manually on a Mac, extract the Stable USB package and run the commands in the melody-release folder with Python 3. Find later firmware versions under Setup → Wi-Fi update on the device.", [{ label: "Install Melody in your browser", url: `${flashUrl}?lang=en` }, { label: "Stable USB package for manual installation", url: stableUrl }], "installieren", flashCommands],
         ["2. Screen, Wi-Fi and Sonos","After the device restarts, orient the display and tap the three targets. Then select your Wi-Fi. For local control, Melody and Sonos need to be reachable on the same home network."],
-        ["3. Spotify","Playback control through the Spotify Web API requires Spotify Premium. Open Spotify setup on the device. In the Spotify Developer Dashboard, use your Premium account to create a Personal app for the Web API. Set the redirect URI to http://127.0.0.1:43827/callback. On macOS, open Spotify-Einrichtung.command from the bundle, enter your app’s client ID and approve access in the browser.", [{ label: "Open the Spotify Developer Dashboard", url: spotifyDashboard }, { label: "Spotify’s Premium requirement", url: spotifyPremiumUrl }], "spotify"],
+        ["3. Connect Spotify", "Spotify on Melody requires Spotify Premium.", [
+          { label: "Open the Spotify Developer Dashboard", url: spotifyDashboard, primary: true },
+          { label: "Download Spotify setup for macOS", url: spotifyMacDownload },
+          { label: "Spotify’s Premium requirement", url: spotifyPremiumUrl }
+        ], "spotify", null, [
+          ["Sign in with your own Premium account. Click “Create app”, name your app and select “Web API”. Use this exact redirect URI.", spotifyRedirect],
+          ["Save the app and copy its client ID from the app settings."],
+          ["Download Spotify setup for macOS below. Extract the ZIP and open Spotify-Einrichtung.command. Enter the client ID and approve access at Spotify."]
+        ]],
         ["Apple Music","Connect Apple Music to Sonos and save the albums or playlists you want in Sonos Favorites. You can then select them in Melody."]
       ]
     }
