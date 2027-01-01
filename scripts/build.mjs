@@ -142,9 +142,9 @@ function detailContent(content, locale, key) {
   const en = locale === "en";
   const next = nextPages[key];
   const cards = content.sections.map(([heading, text, links = [], id, code, steps]) => {
-    const actions = links.map(({ label, url, primary }) => {
+    const actions = links.map(({ label, url, primary, sameTab }) => {
       const css = primary ? "button primary" : "source-link";
-      const newTab = primary ? ' target="_blank"' : "";
+      const newTab = primary && !sameTab ? ' target="_blank"' : "";
       return `<a class="${css}" href="${escapeHtml(url)}"${newTab} rel="noopener noreferrer">${escapeHtml(label)} <span aria-hidden="true">↗</span></a>`;
     });
     const instructions = steps

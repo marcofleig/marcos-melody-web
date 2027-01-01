@@ -97,3 +97,15 @@ main:has(.setup-grid #spotify:target) .page-hero,
   border-radius: .35rem;
   font-size: .9rem;
 }
+
+.spotify-connect { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem; }
+.spotify-connect h1 { margin: 1.5rem 0; font-size: clamp(2.1rem, 6vw, 3.5rem); }
+.spotify-connect form { display: grid; gap: .85rem; max-width: 30rem; margin: 1.6rem 0; }
+.spotify-connect form[hidden], .spotify-connect button[hidden] { display: none; }
+.spotify-connect input {
+  width: 100%; padding: .75rem; border: 1px solid var(--line); border-radius: .35rem;
+  background: var(--accent-dark); color: var(--text); font: inherit;
+}
+.spotify-connect button { cursor: pointer; }
+.spotify-connect button:disabled { opacity: .55; cursor: wait; }
+.spotify-connect #status { margin-top: 1rem; line-height: 1.65; }

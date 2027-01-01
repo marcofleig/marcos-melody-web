@@ -8,8 +8,8 @@ const spotifyPremiumUrl = "https://developer.spotify.com/personal/documentation/
 const stableUrl = "https://updates.fleig.net/melody/stable/";
 const flashUrl = `${stableUrl}flash/`;
 const spotifyDashboard = "https://developer.spotify.com/dashboard";
-const spotifyMacDownload = `${stableUrl}melody-spotify-macos.zip`;
-const spotifyRedirect = "http://127.0.0.1:43827/callback";
+const browserSpotify = "/spotify-setup/";
+const spotifyRedirect = "https://melody.fleig.net/spotify-setup/";
 const haloEnclosureUrl = "https://makerworld.com/de/models/2492192-halo-f1-your-f1-desktop-companion#profileId-2806113";
 const haloSuggestionsUrl = "https://halof1.com/suggestions";
 export const discordInviteUrl = "https://discord.gg/UjgdPyudkA";
@@ -146,12 +146,12 @@ export const pages = [
         ["2. Bildschirm, WLAN und Sonos","Nach dem Neustart richtest du das Bild aus und tippst auf die drei angezeigten Punkte. Wähle danach dein WLAN. Für die lokale Sonos-Steuerung müssen Melody und Sonos im selben Heimnetz erreichbar sein."],
         ["3. Spotify verbinden", "Für Spotify auf Melody brauchst du Spotify Premium.", [
           { label: "Spotify Developer Dashboard öffnen", url: spotifyDashboard, primary: true },
-          { label: "Spotify-Einrichtung für macOS laden", url: spotifyMacDownload },
+          { label: "Spotify im Browser verbinden", url: browserSpotify, primary: true, sameTab: true },
           { label: "Premium-Voraussetzung bei Spotify", url: spotifyPremiumUrl }
         ], "spotify", null, [
           ["Melde dich mit deinem Premium-Konto an. Wenn du bereits eine Melody-App hast, öffne sie unter «Your apps». Ansonsten klicke auf «Create app», gib einen App-Namen und eine Beschreibung ein und wähle «Web API». Hinterlege in der App als Redirect URI genau diese Adresse.", spotifyRedirect],
           ["Speichere die Einstellungen und kopiere die Client ID aus der App-Übersicht unter «Basic Information»."],
-          ["Lade unten die Spotify-Einrichtung für macOS herunter. Entpacke das ZIP und öffne Spotify-Einrichtung.command. Gib die Client-ID ein und bestätige die Freigabe bei Spotify."]
+          ["Klicke unten auf «Spotify im Browser verbinden», füge die Client ID ein und bestätige die Freigabe bei Spotify. Wähle danach den USB-Port deines Melody."]
         ]],
         ["Apple Music","Verbinde Apple Music mit Sonos. Speichere die gewünschten Alben oder Playlists in den Sonos-Favoriten. Danach kannst du sie in Melody anwählen."]
       ]
@@ -165,12 +165,12 @@ export const pages = [
         ["2. Screen, Wi-Fi and Sonos","After the device restarts, orient the display and tap the three targets. Then select your Wi-Fi. For local control, Melody and Sonos need to be reachable on the same home network."],
         ["3. Connect Spotify", "Spotify on Melody requires Spotify Premium.", [
           { label: "Open the Spotify Developer Dashboard", url: spotifyDashboard, primary: true },
-          { label: "Download Spotify setup for macOS", url: spotifyMacDownload },
+          { label: "Connect Spotify in your browser", url: `${browserSpotify}?lang=en`, primary: true, sameTab: true },
           { label: "Spotify’s Premium requirement", url: spotifyPremiumUrl }
         ], "spotify", null, [
           ["Sign in with your Premium account. If you already have a Melody app, open it under “Your apps”. Otherwise, click “Create app”, enter an app name and description, and select “Web API”. Set the app’s redirect URI to this exact address.", spotifyRedirect],
           ["Save the settings and copy the Client ID from the app overview under “Basic Information”."],
-          ["Download Spotify setup for macOS below. Extract the ZIP and open Spotify-Einrichtung.command. Enter the client ID and approve access at Spotify."]
+          ["Select “Connect Spotify in your browser” below, paste the Client ID and approve access at Spotify. Then choose the USB port of your Melody."]
         ]],
         ["Apple Music","Connect Apple Music to Sonos and save the albums or playlists you want in Sonos Favorites. You can then select them in Melody."]
       ]
