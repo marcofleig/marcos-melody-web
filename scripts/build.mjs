@@ -95,7 +95,7 @@ function homeContent(locale) {
   const en = locale === "en";
   const playbackHref = languageHref("/funktionsweise/", locale);
   const hardwareHref = languageHref("/hardware/", locale);
-  const setupHref = languageHref("/einrichtung/", locale);
+  const setupHref = `${languageHref("/einrichtung/", locale)}#installieren`;
   const sources = pages.find((page) => page.key === "how")[locale].sections;
 
   return `<section class="hero">
@@ -107,7 +107,7 @@ function homeContent(locale) {
       <div class="actions">
         <a class="button primary" href="${playbackHref}">${en ? "See how it plays" : "So spielt Melody"} <span aria-hidden="true">→</span></a>
         <a class="button quiet" href="${hardwareHref}">${en ? "Explore the hardware" : "Hardware ansehen"}</a>
-        <a class="button quiet" href="${setupHref}">${en ? "Set up Melody" : "Melody einrichten"}</a>
+        <a class="button quiet" href="${setupHref}">${en ? "Install Melody" : "Melody installieren"}</a>
       </div>
       <div class="project-links">
         <a class="button quiet" href="${discordInviteUrl}">${en ? "Join the Melody Discord" : "Zum Melody-Discord"}</a>
