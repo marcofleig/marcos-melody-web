@@ -133,7 +133,7 @@ export const pages = [
       intro: "Richte WLAN und deine Musikquellen einmal ein. Danach läuft die Bedienung direkt am Melody-Display.",
       sections: [
         ["WLAN und Sonos","Verbinde Melody mit dem WLAN. Für die lokale Sonos-Steuerung müssen Melody und die Sonos-Geräte im selben Heimnetz erreichbar sein."],
-        ["Spotify","Verbinde Melody per USB und öffne am Gerät «Spotify einrichten». Lade das Stable-Paket und entpacke es. Erstelle im Spotify Developer Dashboard mit deinem Premium-Konto eine Personal-App für die Web API. Als Redirect URI trägst du http://127.0.0.1:43827/callback ein. Starte dann im Paket die Spotify-Einrichtung für Windows oder macOS, füge die Client-ID deiner App ein und bestätige die Freigabe im Browser.", [{ label: "Stable-Paket herunterladen", url: stableUrl }, { label: "Spotify Developer Dashboard öffnen", url: spotifyDashboard }], "spotify"],
+        ["Spotify","Verbinde Melody per USB und öffne am Gerät «Spotify einrichten». Lade das Stable-Paket und entpacke es. Erstelle im Spotify Developer Dashboard mit deinem Premium-Konto eine Personal-App für die Web API. Als Redirect URI trägst du http://127.0.0.1:43827/callback ein. Öffne unter macOS Spotify-Einrichtung.command aus dem Paket, füge die Client-ID deiner App ein und bestätige die Freigabe im Browser.", [{ label: "Stable-Paket herunterladen", url: stableUrl }, { label: "Spotify Developer Dashboard öffnen", url: spotifyDashboard }], "spotify"],
         ["Apple Music","Verbinde Apple Music mit Sonos. Speichere die gewünschten Alben oder Playlists in den Sonos-Favoriten. Danach kannst du sie in Melody anwählen."]
       ]
     },
@@ -143,7 +143,7 @@ export const pages = [
       intro: "Set up Wi-Fi and your music sources once. After that, use the Melody display for everyday control.",
       sections: [
         ["Wi-Fi and Sonos","Connect Melody to Wi-Fi. For local control, Melody and your Sonos devices need to be reachable on the same home network."],
-        ["Spotify","Connect Melody over USB and open Spotify setup on the device. Download and extract the Stable bundle. In the Spotify Developer Dashboard, use your Premium account to create a Personal app for the Web API. Set the redirect URI to http://127.0.0.1:43827/callback. Run the Spotify setup for Windows or macOS from the bundle, enter your app’s client ID and approve access in the browser.", [{ label: "Download the Stable bundle", url: stableUrl }, { label: "Open the Spotify Developer Dashboard", url: spotifyDashboard }], "spotify"],
+        ["Spotify","Connect Melody over USB and open Spotify setup on the device. Download and extract the Stable bundle. In the Spotify Developer Dashboard, use your Premium account to create a Personal app for the Web API. Set the redirect URI to http://127.0.0.1:43827/callback. On macOS, open Spotify-Einrichtung.command from the bundle, enter your app’s client ID and approve access in the browser.", [{ label: "Download the Stable bundle", url: stableUrl }, { label: "Open the Spotify Developer Dashboard", url: spotifyDashboard }], "spotify"],
         ["Apple Music","Connect Apple Music to Sonos and save the albums or playlists you want in Sonos Favorites. You can then select them in Melody."]
       ]
     }
