@@ -75,3 +75,12 @@ h1 em { color: var(--accent); font-style: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.content-grid article#installieren { grid-column: 1 / -1; }
+.content-grid pre {
+  overflow-x: auto;
+  padding: .9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  font-size: .9rem;
+}
